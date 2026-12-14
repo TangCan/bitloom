@@ -170,6 +170,16 @@ enum Commands {
         #[arg(long, default_value = ".")]
         manifest_dir: PathBuf,
     },
+    /// Generate a Lean 4 transition model from FrozenHir (FR202 M0; model-level evidence only).
+    GenLean {
+        /// Cargo package that exports `rhdl_elaborate()` (design crate / example).
+        #[arg(long)]
+        package: String,
+        #[arg(long, default_value = "target/bitloom-lean")]
+        out_dir: PathBuf,
+        #[arg(long, default_value = ".")]
+        manifest_dir: PathBuf,
+    },
     /// Emit module hierarchy HTML from a FIRRTL 6.0.0 `.fir` (FR38 / FR49 / FR40).
     Visualize {
         /// Path to a `.fir` file with `FIRRTL version 6.0.0` header.
@@ -430,6 +440,44 @@ fn build_host_main(package: &str, out_dir: &Path) -> String {
         std::fs::write(&path, &f.contents).expect("write");
         println!("wrote {{}}", path.display());
     }}
+}}
+"#,
+        crate_name = crate_name,
+        out_dir = out_dir,
+    )
+}
+
+fn build_gen_lean_host_cargo(workspace: &Path, package: &str, pkg_path: &Path) -> String {
+    let crate_name = package.replace('-', "_");
+    format!(
+        r#"[package]
+name = "bitloom-gen-lean-shim"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# Keep this shim out of the parent workspace.
+[workspace]
+
+[dependencies]
+{crate_name} = {{ path = "{pkg}" }}
+bitloom-lean = {{ path = "{lean}" }}
+bitloom-hir = {{ path = "{hir}" }}"#,
+        crate_name = crate_name,
+        pkg = pkg_path.display(),
+        lean = workspace.join("crates/bitloom-lean").display(),
+        hir = workspace.join("crates/bitloom-hir").display(),
+    )
+}
+
+fn build_gen_lean_host_main(package: &str, out_dir: &Path) -> String {
+    let crate_name = package.replace('-', "_");
+    format!(
+        r#"fn main() {{
+    let frozen = {crate_name}::rhdl_elaborate().expect("rhdl_elaborate");
+    let out_dir = std::path::PathBuf::from({out_dir:?});
+    let written = bitloom_lean::emit_project(&frozen, &out_dir).expect("emit lean model");
+    println!("wrote Lean model {{}}", written.display());
 }}
 "#,
         crate_name = crate_name,
@@ -1116,6 +1164,64 @@ fn main() {
                 Ok(s) if s.success() => {}
                 Ok(s) => {
                     eprintln!("error: gen-tlm-at host failed ({s})");
+                    std::process::exit(s.code().unwrap_or(1));
+                }
+                Err(e) => {
+                    eprintln!("error: spawn cargo: {e}");
+                    std::process::exit(1);
+                }
+            }
+        }
+        Commands::GenLean {
+            package,
+            out_dir,
+            manifest_dir,
+        } => {
+            let workspace = fs::canonicalize(&manifest_dir).unwrap_or(manifest_dir);
+            if !use_dev_path_backends(&workspace) {
+                eprintln!(
+                    "error: gen-lean requires an in-repo checkout (bitloom-lean has no crates.io release yet; FR202 M0)"
+                );
+                std::process::exit(1);
+            }
+            let pkg_path = match resolve_package_dir(&workspace, &package) {
+                Ok(p) => p,
+                Err(e) => {
+                    eprintln!("error: {e}");
+                    std::process::exit(1);
+                }
+            };
+            let host_dir = workspace
+                .join("target/bitloom-gen-lean-host")
+                .join(&package);
+            fs::create_dir_all(host_dir.join("src")).expect("host dir");
+            let abs_out = if out_dir.is_absolute() {
+                out_dir
+            } else {
+                workspace.join(out_dir)
+            };
+            fs::create_dir_all(&abs_out).expect("out_dir");
+            fs::write(
+                host_dir.join("Cargo.toml"),
+                build_gen_lean_host_cargo(&workspace, &package, &pkg_path),
+            )
+            .expect("host Cargo.toml");
+            fs::write(
+                host_dir.join("src/main.rs"),
+                build_gen_lean_host_main(&package, &abs_out),
+            )
+            .expect("host main");
+            let status = Command::new("cargo")
+                .arg("+1.97.1")
+                .arg("run")
+                .arg("--manifest-path")
+                .arg(host_dir.join("Cargo.toml"))
+                .arg("--quiet")
+                .status();
+            match status {
+                Ok(s) if s.success() => {}
+                Ok(s) => {
+                    eprintln!("error: gen-lean host failed ({s})");
                     std::process::exit(s.code().unwrap_or(1));
                 }
                 Err(e) => {

@@ -1,0 +1,4 @@
+lean-check: FR202 M0 Lean 4 model + kernel-checked proof gate
+lean-check: fixture=/workspace/bitloom-v5gjniqa/crates/bitloom-lean/fixtures/fr202_counter expected Lean 4.35.0
+lean-check: evidence dir=/workspace/bitloom-v5gjniqa/_agile-output/test-artifacts/fr202-m0
+error: Lean toolchain unavailable (BITLOOM_LEAN_FORCE_MISSING=1); refusing silent success

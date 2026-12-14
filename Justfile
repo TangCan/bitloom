@@ -39,6 +39,11 @@ formal-sva-check:
 formal-sby-check:
 	bash scripts/formal-sby-check.sh
 
+# FR202 M0: FrozenHir → Lean 4 model + kernel-checked proofs (model-level evidence only).
+# Not part of default `just test`. Missing lean/lake → non-zero (never silent success).
+lean-check:
+	bash scripts/lean-check.sh
+
 # FR137: external CIRCT compile gate (firtool-1.155.0 / AD-9; ≠ FR129 in-tree alone).
 # Not part of default `just test`. Missing/mismatched firtool → non-zero (never silent skip).
 circt-external-check:

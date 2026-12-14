@@ -1,0 +1,106 @@
+# NFR14 风险记录 — FR202（草稿）FrozenHir → Lean 4 模型与内核检查证明（M0）
+
+> **权威：** PRD NFR14；AD-28；ADR 桥接：`docs/fr202-lean4-model-proof.md`（草稿）。  
+> **前置：** 无（M0 不依赖 Phase 12–24 任一 FR 的关闭状态；与 FR100 / FR119 / FR85 / FR112 / FR103 / FR137 / FR164 **互不替代**）。  
+> **门禁：** 无本有效记录 ⇒ **不得**将 FR202 的 M1 及以后标 `ready`；M0 已按本记录实现，但**不**等于 FR202 立项获批。  
+> **隔离：** ≠ FR100 F1-(i)；≠ FR119 SymbiYosys；≠ FR85 SVA；≠ FR112 / FR159；≠ FR103 双模型；≠ FR137 / FR164 CIRCT·firtool 门禁。
+
+---
+
+### 元数据
+
+| 项 | 填写 |
+| --- | --- |
+| 覆盖 FR / Epic | FR202（草稿）/ 未立项；NFR14；对照 FR100、FR119、FR85、FR112、FR103、FR142 |
+| 记录日期 | 2026-12-14 |
+| 状态 | **M0 implemented（未 commit、未 publish）**；FR202 本身仍为 **draft** |
+| 选定绑定 | **(B) Lean 4 模型级证明绑定**（模型由 FrozenHir 机械生成；证明为手写规格 + 内核检查） |
+
+### (a) 上游约束
+
+- **不关闭任何既有 FR：** FR100 F1-(i) 有界穷举、FR119 `sby`、FR85 SVA、FR112/FR159 MemRead≡tick 均保持原状；Lean 路径**不是**它们的替代或升级。
+- **不扩大产品能力面：** 单模块 / 无存储 / 无异步复位 / 无层次化的边界沿用 `docs/backend-boundary-evidence-2026-09-20.md` 与 `docs/fr47-dual-sim-generation.md`。
+- **AD-6：** 设计 crate 只依赖 `bitloom-prelude`；`bitloom-lean` 是 toolchain 侧 crate，**不得**被设计 crate 依赖。
+- **AD-5 / AD-16：** Lean 模型是 Artifact 的一种，不改变双模型口径，不替换 generated FL 或 cycle 路径。
+- **AD-28：** 本记录即 NFR14 风险门禁；未登记不得继续 M1+。
+- **FR142：** 新增 crate 与 CLI 动词已作为 additive / minor 登记于 `docs/public-api-1-0-surface.md`；扩表面**不**等于 FR202 交付。
+- **品牌：** Bitloom / `bitloom-*`；`bitloom-lean` 在 M0 **未发布**到 crates.io（并保持 FR149 的 `cargo publish --workspace --dry-run` 闭包可过）。
+- **工具钉：** Lean `leanprover/lean4:v4.35.0`（`lean-toolchain`）；Rust 1.97.1（`rust-toolchain.toml`）；**不**引入 Mathlib；`sby` / `z3` / `yosys` / `firtool` 与本路径无关。
+
+### (b) 工作量与范围带（S/M/L，不承诺日历）
+
+- **M0（本次）：S–M。** 生成器（`crates/bitloom-lean`，约 800 行含诊断）、1 个设计夹具（`examples/lean_counter`）、1 个 Lean fixture（模型 + 手写规格 + 4 定理 + 公理审计）、1 个独立门禁脚本。
+- **M1：M。** 补齐剩余 10 个表达式（`Ult`/`Slt`/移位/切片/拼接/扩展）与 3–4 个 IP 的组合层性质；每个表达式需一条「Lean 表达式 ↔ 生成 RTL 表达式」的组合等价定理。
+- **M2：M–L。** 不变量归纳（`sby`/BMC 找不变量，Lean 证归纳步）；成本主要在规格与不变量设计，而非 tactic。
+- **M3：S（打包）/ M（内容）。** 证明携带 IP 包与 `docs/ip/*` 声明卡。
+- **M4：L（研究）。** Verilog 子集语义 / 结构等价；**不承诺产品化**。
+- **假设：** 默认 `just test` / `just check` **不**依赖 Lean；`lean-check` 为独立门禁，缺工具即可读失败。
+
+### (c) 禁止的静默降级清单
+
+- 不得在缺本记录时把 M1+ 标 `ready`。
+- **不得**以 Lean 证明冒充 RTL 正确性、全芯片/协议级正确性、或「已流片签核」。
+- **不得**以 FR202 关闭 / 代替 FR100、FR119、FR85、FR112、FR159、FR103、FR137、FR164。
+- **不得**把「`sby` 找到不变量」表述为「`sby` 证明了性质」；归纳步必须由 Lean 复核，且不变量充分性须标注为**假设**。
+- **不得**生成与 HIR 同源的「规格」并宣称功能正确（同义反复）。
+- **不得**让 Lean 模型与 Rust `tick` 的 `u64` 截断差异被隐去：`width > 64` 时二者不等价，文档与证据必须写明。
+- **不得**在缺 `lean`/`lake`/`cargo`、版本不符、或 `BITLOOM_LEAN_FORCE_MISSING=1` 时**静默成功**。
+- **不得**允许 `sorry` / `admit` / 新 `axiom` 声明进入 fixture 证明；公理超出白名单（`propext`、`Quot.sound`、`Classical.choice`、`Lean.ofReduceBool`、`Lean.trustCompiler`、`Lean.trustLevel`）即失败。
+- **不得**把生成物漂移（fixture 与 `gen-lean` 输出不一致）当作通过。
+- **不得**声称「每个 IP 都有证明」；M0 只有 1 夹具 / 4 定理。
+- **不得**把本记录当作 FR202 立项批准或 Phase 25 已开。
+
+### (d) 负责人
+
+- Richard（Dev）— NFR14 责任人；FR202 草稿作者。
+- 备份 / 升级路径：需要改写 AD-5 / AD-16、需要发布 `bitloom-lean`、需要扩大能力面（层次化/存储/异步复位）、或需要把 Lean 引入默认 CI 时，升级至架构（AD-28）维护者 / Correct Course 批准人。
+
+---
+
+### 绑定路径（本记录钉死）
+
+| 分支 | 内容 | 本记录 |
+| --- | --- | --- |
+| **(B) Lean 4 模型级证明** | FrozenHir → Lean 模型（机械生成）；手写独立规格；`bv_decide`/`simp`/归纳关闭；`#print axioms` 审计；独立 `just lean-check` | **选定 = M0 完成面** |
+| (A) SMT / `sby` 证书导入 Lean | 把 `smtbmc` 的 UNSAT 变成 Lean 可复检证书 | **未选**（`sby` 不产出可导入证书；成本/收益不成立） |
+| (C) Verilog→Lean 语义（结构等价） | 自建或引入 LeanRTL 类 Verilog 语义 | **未选**（研究级；新 TCB） |
+| (D) 证明 Rust `tick` | 形式化 Rust 解释器 | **禁止**（TCB 不可接受；`width > 64` 命题为假） |
+
+### 选定 (B) — 版本 / 义务 / 夹具 / 可复现
+
+| 项 | 钉死 |
+| --- | --- |
+| **工具** | `lake` + `lean`（随 `lean-toolchain` 解析）；`bv_decide` 使用 Lean 随附 CaDiCaL；**不**要求 `sby`/`z3`/Mathlib。 |
+| **版本义务** | 脚本先 `lake env lean --version` 校验含 `4.35.0`；不符即 **exit ≠ 0**。升级 Lean 必须重跑公理审计并更新 `docs/fr202-*`。 |
+| **证明义务** | ≥1 条**独立规格**（非同源）性质；实测公理必须记录；`sorry`/`admit`/新 `axiom` 一律失败；生成物与检出物 `diff` 必须为空。 |
+| **夹具范围** | `crates/bitloom-lean/fixtures/fr202_counter/`：`LeanCounter.lean`（生成）、`CounterSpec.lean`（手写规格）、`Proofs.lean`（4 定理）、`Axioms.lean`（公理审计）、`lakefile.toml`、`lean-toolchain`。 |
+| **产品入口** | `just lean-check` / `scripts/lean-check.sh`。**不**并入 `just test` / `just check`；与 FR119 的 `formal-sby-check` 并列而非嵌套。 |
+| **CI / 本地可复现** | 本地：安装 Lean 4.35.0 后跑通；`BITLOOM_LEAN_FORCE_MISSING=1` 强制缺失路径。CI：默认工作区测试**不**依赖 Lean。 |
+| **失败语义** | 缺工具 / 版本不符 / 漂移 / `sorry` / 未知公理 → 可读错误 + 非零退出；**禁止 silent 成功**。 |
+
+### M0 关闭条件（勾选）
+
+- [x] `FrozenHir → Lean` 生成器（单模块子集，越界有诊断码）
+- [x] 钉死工具链下 `lake build` 通过
+- [x] ≥1 条独立规格性质 + `#print axioms`（4 定理；公理实测 `propext` / `Classical.choice` / `Quot.sound`）
+- [x] 独立 `just lean-check`；缺工具非零；未接入默认 `just test`
+- [x] FR142 登记（additive / minor）
+- [x] 本 NFR14 记录
+
+---
+
+## 门禁一句话
+
+**缺本记录 ⇒ 不得把 FR202 M1+ 标 `ready`；M0 的实现也不构成 FR202 立项获批。**  
+**FR202 完成面 = (B) Lean 4 模型级证明；不得以 Lean 证明冒充 RTL 正确性；不得以本 FR 关闭 FR100 / FR119 / FR85 / FR112 / FR159 / FR103 / FR137 / FR164；缺工具不得 silent 成功。**
+
+---
+
+### 引用
+
+- AD-28 — 风险门禁（NFR14）；AD-6 — 依赖方向；AD-5 / AD-16 — 双模型与 Artifact
+- PRD：FR202（草稿）、NFR14；对照 FR100、FR119、FR85、FR112、FR103、FR142
+- 能力与宣称口径：`docs/fr202-lean4-model-proof.md`
+- API 表面：`docs/public-api-1-0-surface.md`（`bitloom-lean` / `gen-lean` 小节）
+- 边界：`docs/backend-boundary-evidence-2026-09-20.md`；`docs/fr47-dual-sim-generation.md`
+- 证据：`_agile-output/test-artifacts/fr202-m0/`

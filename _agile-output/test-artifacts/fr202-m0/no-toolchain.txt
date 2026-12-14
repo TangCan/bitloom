@@ -1,0 +1,4 @@
+lean-check: FR202 M0 Lean 4 model + kernel-checked proof gate
+lean-check: fixture=/workspace/bitloom-v5gjniqa/crates/bitloom-lean/fixtures/fr202_counter expected Lean 4.35.0
+lean-check: evidence dir=/tmp/bitloom-lean-check.MpvMzm
+error: lake not found on PATH; install Lean 4.35.0 (see docs/fr202-lean4-model-proof.md); refusing silent success

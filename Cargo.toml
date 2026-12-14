@@ -10,12 +10,14 @@ members = [
   "crates/rhdl-firrtl",
   "crates/rhdl-viz",
   "crates/bitloom-lsp",
+  "crates/bitloom-lean",
   "crates/bitloom",
   "crates/rhdl-cabi",
   "crates/rhdl-hls",
   "crates/rhdl-formal",
   "crates/rhdl-float",
   "examples/counter_ports",
+  "examples/lean_counter",
   "examples/wide_adder",
   "examples/fifo_skel",
   "examples/bundle_vec_skel",
@@ -54,6 +56,7 @@ bitloom-macro = { path = "crates/bitloom-macro", version = "1.2.5" }
 bitloom-prelude = { path = "crates/bitloom-prelude", version = "1.2.5" }
 bitloom-vlog = { path = "crates/bitloom-vlog", version = "1.2.5" }
 bitloom-sim = { path = "crates/bitloom-sim", version = "1.2.5" }
+bitloom-lean = { path = "crates/bitloom-lean", version = "1.2.5" }
 rhdl-cabi = { path = "crates/rhdl-cabi" }
 rhdl-hls = { path = "crates/rhdl-hls" }
 rhdl-formal = { path = "crates/rhdl-formal" }

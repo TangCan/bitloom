@@ -1,0 +1,16 @@
+[package]
+name = "bitloom-lean"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "FrozenHir → Lean 4 transition model (FR202 M0 subset; model-level evidence only)"
+authors = ["Bitloom contributors"]
+repository = "https://github.com/TangCan/bitloom"
+homepage = "https://github.com/TangCan/bitloom"
+
+[dependencies]
+bitloom-hir = { workspace = true }
+
+[dev-dependencies]
+bitloom-builder = { workspace = true }

@@ -35,6 +35,7 @@ Documented `cargo bitloom` / `cargo-bitloom` subcommands (names may gain aliases
 | `gen-func` | Functional-sim crate emit |
 | `gen-cycle` | Cycle-accurate emit path |
 | `gen-tlm` / `gen-tlm-at` | SystemC TLM emit |
+| `gen-lean` | Lean 4 transition-model emit (FR202 M0; model-level evidence only) |
 | `visualize` | Hierarchy / timing viz |
 | `doc` | Doc emit helper |
 | `wave` | Waveform artifacts |
@@ -101,8 +102,26 @@ Internal modules and undocumented `pub` items are **not** promised.
 
 **SemVer honesty (FR143):** FR190 is **additive** beyond FR183 → **minor** on the next `bitloom-firrtl` publish that cuts after this revision. See [`docs/fr190-further-fr142-api-expand.md`](fr190-further-fr142-api-expand.md). Workspace **1.1.0** (2026-09-14) is that minor cut — see [`docs/bitloom-1-1-0-release.md`](bitloom-1-1-0-release.md).
 
-## Out-of-promise (may publish; not 1.0-stable) — Q2
+### `bitloom-lean` — FR202 M0 显式追加（maintainer / toolchain）
 
+**Promoted (additive · FR202 draft):** the following documented entries are **in-surface** as a maintainer/toolchain interop surface:
+
+| Entry | Role |
+| --- | --- |
+| `emit` | FrozenHir → `Artifact`（`<Abi>.lean` 单一文件） |
+| `emit_source` | FrozenHir → Lean 4 模型文本（不写盘） |
+| `emit_project` | 写 `<out_dir>/<Abi>.lean` 并返回路径（不生成 lakefile / 证明） |
+| `LEAN_TOOLCHAIN` | 固定 Lean 工具链（`leanprover/lean4:v4.35.0`） |
+| `MODEL_SUBSET` / `SUPPORTED_EXPRS` | M0 子集与支持表达式的机器可读说明 |
+| `LeanGenError` / `LeanGenError::code` | 稳定诊断码（`bitloom-lean::E000…`） |
+| `lean_module_name` | ABI 名 → Lean 模块名（`[A-Za-z0-9_]`） |
+| CLI `gen-lean` | 由设计包 `rhdl_elaborate()` 生成模型 |
+
+**Not** in this expand: 生成证明、生成 `lakefile.toml` / `lean-toolchain`、设计 crate 依赖 `bitloom-lean`（forbidden — **AD-6**）、`bitloom-lean` 的 crates.io 发布（M0 **未发布**；发布不在 FR202 授权内）。
+
+**SemVer honesty (FR143):** additive → **minor**；本仓树内不因新增符号自行改包版本，发布时按 minor 处理。API 表面扩大**不**等于 FR202 已交付，也不关闭任何既有 FR。
+
+## Out-of-promise (may publish; not 1.0-stable) — Q2
 | Crate | Note |
 | --- | --- |
 | `bitloom-hir` | May stay on crates.io; **no** 1.0 SemVer stability promise |

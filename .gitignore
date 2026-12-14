@@ -13,3 +13,7 @@ crates/rhdl-formal/fixtures/fr119/fr119_fail/
 /_agile-output/test-artifacts/**/*.tgz
 /_agile-output/test-artifacts/**/*.zip
 /_agile-output/test-artifacts/**/*.tar.zst
+
+# FR202 M0: Lean build cache (lake/elan output) for the checked-in fixture.
+/crates/bitloom-lean/fixtures/*/.lake/
+/crates/bitloom-lean/fixtures/*/lake-manifest.json
