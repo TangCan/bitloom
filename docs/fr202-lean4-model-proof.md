@@ -1,8 +1,8 @@
 # FR202（草稿）— FrozenHir → Lean 4 模型与内核检查证明（M1 + M2）
 
 > **状态：草稿 / 未经 Correct Course 批准。** 本文**不**关闭任何既有 FR，**不**构成 Phase 25 立项，**不**改写 AD-5（双模型）、AD-16（Artifact）、AD-27（Chisel）口径。
-> **范围：** M0 + M1（全部 20 个 `AssignExpr`、全部 5 类 `Stmt`、层次化扁平化、存储、4 个 IP 夹具）+ M2（3 个夹具、16 条**无界归纳**定理，见 §12）+ M3（2 个证明携带包，见 §13）。整个 Phase24（FR192–FR201）已结项，与本 FR 无依赖关系。
-> **编号：** FR201 / NFR99 已被 Phase24 占用；本 FR 草稿建议在 Phase 25 正式登记时使用 **FR202**，并配 NFR14 风险记录（见 [`nfr14-risk-fr202-lean4-model-proof-m0.md`](../_agile-output/implementation-artifacts/nfr14-risk-fr202-lean4-model-proof-m0.md)，M1 / M2 / M3 增补在同文件末节）。
+> **范围：** M0 + M1（全部 20 个 `AssignExpr`、全部 5 类 `Stmt`、层次化扁平化、存储、4 个 IP 夹具）+ M2（3 个夹具、16 条**无界归纳**定理，见 §12）+ M3（2 个证明携带包，见 §13）+ M4（Verilog 子集与参数化宽度研究，9 条宽度定理，见 §14）。整个 Phase24（FR192–FR201）已结项，与本 FR 无依赖关系。
+> **编号：** FR201 / NFR99 已被 Phase24 占用；本 FR 草稿建议在 Phase 25 正式登记时使用 **FR202**，并配 NFR14 风险记录（见 [`nfr14-risk-fr202-lean4-model-proof-m0.md`](../_agile-output/implementation-artifacts/nfr14-risk-fr202-lean4-model-proof-m0.md)，M1 / M2 / M3 / M4 增补在同文件末节）。
 > **能力边界与宣称纪律**以本文为准；任何对外表述必须落在「可说」列，并附证据路径。
 
 ## 1. 能力（M1，已实现于本仓）
@@ -109,7 +109,7 @@
 - 缺工具行为：`lake`/`lean`/`cargo` 任一缺失 → **非零**；`BITLOOM_LEAN_FORCE_MISSING=1` → 非零；版本与 `lean-toolchain` 不符 → 非零。**不存在静默跳过**。
 - 生成物漂移：逐夹具重新生成并与检出物 `diff`，不一致即失败。
 - 源码卫生：拒绝 `sorry` / `admit` / `axiom` 声明；拒绝白名单外公理。
-- 证据归档：`_agile-output/test-artifacts/fr202-m1/`（`fr202_*/lake-build.txt`、`axioms.txt`、`gen-diff.txt`、`lean-version.txt`，以及 `forced-missing.txt` / `no-toolchain.txt` 失败模式日志）、`_agile-output/test-artifacts/fr202-m2/`（`fr202_*/lake-build.txt`、`axioms.txt`、`sorry-scan.txt`、`axiom-scan.txt`、`just-lean-induction-check.txt`、`forced-missing.txt`、`no-toolchain.txt`）、`_agile-output/test-artifacts/fr202-m3/`（包构建 / check / 离线复检 / 5 个失败模式日志）。M0 证据仍在 `_agile-output/test-artifacts/fr202-m0/`。
+- 证据归档：`_agile-output/test-artifacts/fr202-m1/`（`fr202_*/lake-build.txt`、`axioms.txt`、`gen-diff.txt`、`lean-version.txt`，以及 `forced-missing.txt` / `no-toolchain.txt` 失败模式日志）、`_agile-output/test-artifacts/fr202-m2/`（`fr202_*/lake-build.txt`、`axioms.txt`、`sorry-scan.txt`、`axiom-scan.txt`、`just-lean-induction-check.txt`、`forced-missing.txt`、`no-toolchain.txt`）、`_agile-output/test-artifacts/fr202-m3/`（包构建 / check / 离线复检 / 5 个失败模式日志）、`_agile-output/test-artifacts/fr202-m4/`（独立宽度实验工程 + `width-build.txt` / `width-axioms.txt`）。M0 证据仍在 `_agile-output/test-artifacts/fr202-m0/`。
 
 ## 8. 与既有 FR 的隔离
 
@@ -146,7 +146,7 @@
 
 - M2 已在 §12 交付（3 个夹具 / 16 条无界定理）；其中**不变量发现**因沙箱缺 `sby`/`yosys`/`z3` 而全部手工完成。
 - M3 已在 §13 交付：counter 与 sync_fifo 的证明携带包（`_agile-output/proof-packs/`），入口 `just lean-pack` / `just lean-pack-check`，声明卡 `docs/ip/fr202-{counter,sync-fifo}-proof-pack.md`。
-- M4（研究）：Verilog 子集语义 / 结构等价；需新合同与 NFR14 记录，不承诺产品化。
+- M4 已在 §14 交付（研究）：Verilog 子集清单、语义清单、生态对照、参数化宽度三方案与结论 C；9 条宽度定理在独立 Lake 工程中实测。
 - 已知建模缺口（需新合同）：实例参数（`params`）未进入模型、双端口存储、多时钟。
 
 ## 12. M2 — 无界（归纳）性质（本仓已满足）
@@ -285,4 +285,54 @@
 4. 定理清单从 `fixture.env` / `induction.env` 继承，包不能自增定理；公理策略与 M1/M2 门禁一致。✅
 5. 两份声明卡写明「可说 / 须限定 / 禁止说」；本文 §11 与 §7 同步指向 M3 产物。✅
 6. 运行证据归档 `_agile-output/test-artifacts/fr202-m3/`（含包构建、check、离线复检与 5 个失败模式日志）。✅
+
+## 14. M4 — Verilog 子集与参数化宽度（研究，已交付结论）
+
+**状态：研究。** 本节**不**给出 RTL 语义，**不**证明发射器与模型一致，**不**宣称参数化生成。完整论证见
+[`_agile-output/planning-artifacts/research/technical-fr202-m4-verilog-subset-parametric-width-2026-12-14/research.md`](../_agile-output/planning-artifacts/research/technical-fr202-m4-verilog-subset-parametric-width-2026-12-14/research.md)。
+
+### 14.1 三条结论
+
+1. **RTL 语义层本轮不做。** 「模型级定理 ⇒ RTL 定理」缺的是语义，不是定理数量：需要 Verilog 子集定义、该子集的 Lean 语义、翻译器与往返校验，属独立合同（生态里已有 LeanRTL / Rtl2lean 等专门产物）。
+2. **子集比通用 Verilog 小得多。** 只用本仓 `bitloom-vlog` 实际发射面反推：`module`/`wire`/`reg`、`assign`、`always @(posedge clk[, posedge rst])`、位运算/算术/移位/比较（有符号显式 `$signed`）、常量下标切片、拼接、显式展开的零/符号扩展、三元选择、`mem[addr]`。**没有**四态、`#delay`、`initial`、`case`、`generate`、`parameter`、多时钟。
+3. **参数化宽度选方案 C**：生成器不动，在规格/证明层建「有限宽度族 + 共享规格库」（M5 交付）。方案 A（生成器参数化）与方案 B（固定 64 位再 `setWidth` 桥接）均被否定，理由见报告的 §7。
+
+### 14.2 宽度实验（9 条定理）
+
+独立 Lake 工程 `_agile-output/test-artifacts/fr202-m4/experiment/`（**不**在 workspace 构建内、**不是**门禁）：
+
+| 定理 | 陈述 | 宽度 | 关闭方式 |
+| --- | --- | --- | --- |
+| `step_def` | `step x = x + 1` | 任意 | `rfl` |
+| `iter_zero` | `iter 0 x = x` | 任意 | `rfl` |
+| `iter_succ` | `iter (n+1) x = step (iter n x)` | 任意 | `rfl` |
+| `iter_add` | `iter (m+n) x = iter m (iter n x)` | 任意 | 闭式 + `BitVec.add_assoc` + `Nat.add_comm` |
+| `iter_eq_add` | `iter n x = x + BitVec.ofNat w n` | 任意 | `induction` + `BitVec.ofNat_add_ofNat` 桥接 |
+| `step_allOnes` | `step (allOnes w) = 0` | 任意（`w=0` 独立分支） | `cases w`；`w=0` 用 `decide` |
+| `iter_period` | `iter (n + k·2^w) x = iter n x` | 任意 | 闭式 + `Nat.add_mul_mod_self_left` |
+| `iter_256_bitvec8` | `iter 256 (0 : BitVec 8) = 0` | 8 | `decide` |
+| `iter_16_bitvec4` | `iter 16 (0 : BitVec 4) = 0` | 4 | `decide` |
+
+`#print axioms`：`step_def` / `iter_zero` / `iter_succ` / 两条具体宽度定理**不依赖任何公理**；其余只依赖 `propext`，`step_allOnes` 另含 `Quot.sound`。无 `sorry`、无 `_native.bv_decide.ax_*`（日志 `_agile-output/test-artifacts/fr202-m4/width-axioms.txt`）。
+
+### 14.3 实验得出的三条可用事实
+
+1. 通用算术**只需证一次**：闭式与周期两条对任意 `w` 成立，唯一需要的桥接是 `BitVec.ofNat_add_ofNat`，不需要 mathlib。
+2. `w = 0` 是真实边界：`BitVec 0` 单元素，`step_allOnes` 必须分支处理，不能用 `w+1` 的算术证明直接复用。
+3. `decide` 足以关闭具体宽度实例（256 步 / 16 步内核求值），代价是 `setOption maxRecDepth 10000`（与生成模型同一约定），**不需要** `bv_decide`。
+
+### 14.4 边界
+
+- 不证明发射器正确、不给 Verilog 语义、不做结构等价。
+- 不比 `width > 64` 的 Lean 模型与 `u64` 仿真；不覆盖多时钟 / CDC / 时序 / PPA。
+- 外部工作（LeanRTL / LeanHardware、Rtl2lean、QiMeng-TheoremV、ARCH HDL）按公开论文自述用于**定位与对照**，未在本仓复现，也未独立核验其覆盖面。
+- M4 **无** Rust 改动、**无**公开符号变化（FR142 不触发）、不改包版本、不发布；证据在 `_agile-output/test-artifacts/fr202-m4/`。
+
+### 14.5 M4 验收
+
+1. 研究报告写明 Verilog 子集清单（反推自发射器）、语义清单（9 条）、生态对照与代价分级。✅
+2. 三个宽度方案均有取舍表，结论明确选 C，并给出 C 的 4 条约束。✅
+3. 9 条宽度定理在内核检查下通过，公理面记录在案。✅
+4. 对 M5 的输入（7 条通用引理、宽度集合、`w = 8` 桥接限制、门禁键）写明。✅
+5. 证据归档 `_agile-output/test-artifacts/fr202-m4/`（`experiment/`、`width-build.txt`、`width-axioms.txt`）。✅
 

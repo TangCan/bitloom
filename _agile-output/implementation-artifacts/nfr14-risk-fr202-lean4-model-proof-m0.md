@@ -184,10 +184,44 @@
 
 ---
 
+### M4 范围与关闭条件（2026-12-14 追加，研究里程碑）
+
+**M4 范围：** 研究 Verilog 子集语义与参数化宽度的可行路径，不交付产品能力。产出：研究报告（子集清单反推自 `bitloom-vlog` 发射面、语义清单 9 条、生态对照 LeanRTL/LeanHardware · Rtl2lean · QiMeng-TheoremV · ARCH HDL、代价分级、参数化宽度三方案）、独立 Lake 宽度实验（9 条定理）、FR202 §14 与本记录。
+
+**M4 结论（对后续里程碑有约束力）：**
+
+- **RTL 语义层不并入 FR202**：需要 Verilog 子集语义、翻译器与往返校验，属独立合同；不得以 M1–M3 的模型级定理冒充 RTL 定理。
+- **参数化宽度选方案 C**（有限宽度族 + 共享规格库，生成器不动）；方案 A（生成器参数化）与方案 B（固定 64 位 + `setWidth` 桥接）被否，理由记录在报告 §7，后续不得在未改合同的情况下悄悄改选。
+- 共享库必须是**唯一真源**，夹具副本逐字节一致；宽度族定理必须由库引理**直接实例化**，不得逐宽度重写证明。
+- 只有 `w = 8` 的实例可桥接真实生成模型；其他宽度的结论只在库/规格层成立。
+
+**M4 新增失败语义：**
+
+- 实验结果必须由 Lean 内核检查；`#print axioms` 只允许 `propext` / `Quot.sound` / `Classical.choice`，无 `sorry`、无 `_native.bv_decide.ax_*`。
+- 宽度实验是**独立 Lake 包**，不进入 workspace 构建、不进入默认门禁；把研究实验当作产品门禁属于越界。
+- 报告中的外部工作只能按其公开自述引用，未复现即不得声称「已对照实现」或「覆盖面对等」。
+
+**M4 边界（不得越界宣称）：**
+
+- 不提供 Verilog 语义、不证明发射器一致、不做结构等价、不宣称参数化生成。
+- `width > 64` 的模型与 `u64` 仿真等价性仍未声明；多时钟 / CDC / 时序 / PPA 未覆盖。
+- 实验只覆盖「加一计数器」的算术核心（`step` / `iter` / 周期 / 全一值），不涉及乘加、饱和、浮点、跨时钟域。
+- M4 无 Rust 改动、无公开符号变化（不触发 FR142）、不改包版本、不发布。
+
+**M4 关闭条件（勾选）：**
+
+- [x] 研究报告交付（子集清单 + 语义清单 + 生态对照 + 代价分级 + 三方案取舍）
+- [x] 9 条宽度定理在独立 Lake 包内通过内核检查；公理面记录
+- [x] 方案 C 的约束（唯一真源、直接实例化、`w = 8` 桥接限制、生成器不动）写明并交给 M5
+- [x] FR202 §14 与 §11 / §7 同步；本记录追加 M4 节
+- [x] M4 证据归档 `_agile-output/test-artifacts/fr202-m4/`
+
+---
+
 ## 门禁一句话
 
 **缺本记录 ⇒ 不得把 FR202 M1+ 标 `ready`；M0 的实现也不构成 FR202 立项获批。**  
-**FR202 完成面 = (B) Lean 4 模型级证明；不得以 Lean 证明冒充 RTL 正确性；不得以本 FR 关闭 FR100 / FR119 / FR85 / FR112 / FR159 / FR103 / FR137 / FR164；缺工具不得 silent 成功；M2 归纳定理不得依赖 `_native.bv_decide.ax_*` 或 `sorryAx`；M3 证明包不得在哈希自洽的前提下携带与夹具不同步的副本或与重建捕获不同的 `axioms.txt`。**
+**FR202 完成面 = (B) Lean 4 模型级证明；不得以 Lean 证明冒充 RTL 正确性；不得以本 FR 关闭 FR100 / FR119 / FR85 / FR112 / FR159 / FR103 / FR137 / FR164；缺工具不得 silent 成功；M2 归纳定理不得依赖 `_native.bv_decide.ax_*` 或 `sorryAx`；M3 证明包不得在哈希自洽的前提下携带与夹具不同步的副本或与重建捕获不同的 `axioms.txt`；M4 的研究结论不得被读成 RTL 语义、发射器一致或参数化生成能力。**
 
 ---
 
@@ -198,5 +232,6 @@
 - 能力与宣称口径：`docs/fr202-lean4-model-proof.md`
 - API 表面：`docs/public-api-1-0-surface.md`（`bitloom-lean` / `gen-lean` 小节）
 - 边界：`docs/backend-boundary-evidence-2026-09-20.md`；`docs/fr47-dual-sim-generation.md`
-- 证据：`_agile-output/test-artifacts/fr202-m0/`（M0）、`_agile-output/test-artifacts/fr202-m1/`（M1）、`_agile-output/test-artifacts/fr202-m2/`（M2 无界归纳）、`_agile-output/test-artifacts/fr202-m3/`（M3 证明包）
+- 证据：`_agile-output/test-artifacts/fr202-m0/`（M0）、`_agile-output/test-artifacts/fr202-m1/`（M1）、`_agile-output/test-artifacts/fr202-m2/`（M2 无界归纳）、`_agile-output/test-artifacts/fr202-m3/`（M3 证明包）、`_agile-output/test-artifacts/fr202-m4/`（M4 研究实验）
+- 研究：`_agile-output/planning-artifacts/research/technical-fr202-m4-verilog-subset-parametric-width-2026-12-14/research.md`
 - 证明包：`_agile-output/proof-packs/fr202-counter-proof-pack/`、`_agile-output/proof-packs/fr202-sync-fifo-proof-pack/`；声明卡 `docs/ip/fr202-counter-proof-pack.md`、`docs/ip/fr202-sync-fifo-proof-pack.md`
