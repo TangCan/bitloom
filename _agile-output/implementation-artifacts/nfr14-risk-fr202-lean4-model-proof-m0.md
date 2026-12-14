@@ -150,10 +150,44 @@
 
 ---
 
+### M3 范围与关闭条件（2026-12-14 追加）
+
+**M3 范围：** 把 M1/M2 的模型级证明变成**证明携带包**。2 个夹具（`fr202_counter` / `fr202_sync_fifo`）各新增 `pack.env`，由 `scripts/lean-pack.sh` 产出 `_agile-output/proof-packs/<pack>/`（`src/` 逐字节副本 + `axioms.txt` + `CLAIMS.md` + `MANIFEST.json` + `MANIFEST.sha256` + `recheck.sh` + `evidence/`），并各配一份 `docs/ip/` 声明卡（可说 / 须限定 / 禁止说）。入口 `just lean-pack`（重建）与 `just lean-pack-check`（校验）。
+
+**M3 新增失败语义（`scripts/lean-pack.sh`，build 与 check 两种模式）：**
+
+- `lake` / `lean` / `sha256sum` / `python3` 缺失，或 `BITLOOM_LEAN_FORCE_MISSING=1`，或版本与 `lean-toolchain` 不符 → 非零。
+- 定理在 `#print axioms` 捕获里缺行；`sorryAx`；`_native.bv_decide.ax_*`；白名单外公理 → 非零。
+- 包内文件哈希与 `MANIFEST.json` 不符；`MANIFEST.json` 与 `MANIFEST.sha256` 不符；manifest 列出缺失文件或包内有多余未登记文件 → 非零。
+- 包内 `src/` 与夹具同名文件**不逐字节相同**（陈旧副本，即便哈希自洽）→ 非零。
+- `axioms.txt` 与重新 `#print axioms` 的捕获**不逐字节相同**（即便哈希自洽）→ 非零。
+- `CARD` 指向的声明卡不存在 → 非零；`pack.env` 缺键 / 指向不存在的夹具文件 → 非零。
+- `--check` 模式下包目录缺失 → 非零（不静默重建）。
+
+**M3 边界（不得越界宣称）：**
+
+- 包证明的仍是 **Lean 模型**；不涉及生成的 Verilog/FIRRTL/Chisel/SystemC，也不涉及 Rust `tick`。
+- 包是内容可复检的证据，**不是签名制品**；`recheck.sh` 需要同版本 Lean 4.35.0 + `lake` 才算真复检，缺工具即失败。
+- 只有 counter / sync_fifo 两个包；timer（无 CSR 驱动模型）与 crc8_lut（无 M2 定理）**没有**包，不得表述为「全部 IP 都有证明包」。
+- 定理清单**继承** `fixture.env` / `induction.env`，包不能自增定理；`pack.env` 只描述打包元数据。
+- 包内不含任何 `sby` / Yosys / z3 证据；不变量仍手工构造。
+- M3 不改 Rust 生成器与公开 API（FR142 无新增符号）、不改包版本、不发布。
+
+**M3 关闭条件（勾选）：**
+
+- [x] 2 个夹具各有 `pack.env`；包自包含且与夹具逐字节同步
+- [x] `just lean-pack` 确定性可重建（连续两次 `MANIFEST.sha256` 不变）
+- [x] `just lean-pack-check` 全绿；篡改、自洽哈希下的公理漂移、陈旧副本、缺工具、`FORCE_MISSING` 全部实测非零
+- [x] 定理清单从 M1/M2 env 继承；公理策略与既有门禁一致
+- [x] 两份声明卡写明「可说 / 须限定 / 禁止说」；FR202 §13 与 §11 / §7 同步
+- [x] M3 证据归档 `_agile-output/test-artifacts/fr202-m3/`
+
+---
+
 ## 门禁一句话
 
 **缺本记录 ⇒ 不得把 FR202 M1+ 标 `ready`；M0 的实现也不构成 FR202 立项获批。**  
-**FR202 完成面 = (B) Lean 4 模型级证明；不得以 Lean 证明冒充 RTL 正确性；不得以本 FR 关闭 FR100 / FR119 / FR85 / FR112 / FR159 / FR103 / FR137 / FR164；缺工具不得 silent 成功；M2 归纳定理不得依赖 `_native.bv_decide.ax_*` 或 `sorryAx`。**
+**FR202 完成面 = (B) Lean 4 模型级证明；不得以 Lean 证明冒充 RTL 正确性；不得以本 FR 关闭 FR100 / FR119 / FR85 / FR112 / FR159 / FR103 / FR137 / FR164；缺工具不得 silent 成功；M2 归纳定理不得依赖 `_native.bv_decide.ax_*` 或 `sorryAx`；M3 证明包不得在哈希自洽的前提下携带与夹具不同步的副本或与重建捕获不同的 `axioms.txt`。**
 
 ---
 
@@ -164,4 +198,5 @@
 - 能力与宣称口径：`docs/fr202-lean4-model-proof.md`
 - API 表面：`docs/public-api-1-0-surface.md`（`bitloom-lean` / `gen-lean` 小节）
 - 边界：`docs/backend-boundary-evidence-2026-09-20.md`；`docs/fr47-dual-sim-generation.md`
-- 证据：`_agile-output/test-artifacts/fr202-m0/`（M0）、`_agile-output/test-artifacts/fr202-m1/`（M1）、`_agile-output/test-artifacts/fr202-m2/`（M2 无界归纳）
+- 证据：`_agile-output/test-artifacts/fr202-m0/`（M0）、`_agile-output/test-artifacts/fr202-m1/`（M1）、`_agile-output/test-artifacts/fr202-m2/`（M2 无界归纳）、`_agile-output/test-artifacts/fr202-m3/`（M3 证明包）
+- 证明包：`_agile-output/proof-packs/fr202-counter-proof-pack/`、`_agile-output/proof-packs/fr202-sync-fifo-proof-pack/`；声明卡 `docs/ip/fr202-counter-proof-pack.md`、`docs/ip/fr202-sync-fifo-proof-pack.md`

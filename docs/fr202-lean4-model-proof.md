@@ -1,8 +1,8 @@
 # FR202（草稿）— FrozenHir → Lean 4 模型与内核检查证明（M1 + M2）
 
 > **状态：草稿 / 未经 Correct Course 批准。** 本文**不**关闭任何既有 FR，**不**构成 Phase 25 立项，**不**改写 AD-5（双模型）、AD-16（Artifact）、AD-27（Chisel）口径。
-> **范围：** M0 + M1（全部 20 个 `AssignExpr`、全部 5 类 `Stmt`、层次化扁平化、存储、4 个 IP 夹具）+ M2（3 个夹具、16 条**无界归纳**定理，见 §12）。整个 Phase24（FR192–FR201）已结项，与本 FR 无依赖关系。
-> **编号：** FR201 / NFR99 已被 Phase24 占用；本 FR 草稿建议在 Phase 25 正式登记时使用 **FR202**，并配 NFR14 风险记录（见 [`nfr14-risk-fr202-lean4-model-proof-m0.md`](../_agile-output/implementation-artifacts/nfr14-risk-fr202-lean4-model-proof-m0.md)，M1 / M2 增补在同文件末节）。
+> **范围：** M0 + M1（全部 20 个 `AssignExpr`、全部 5 类 `Stmt`、层次化扁平化、存储、4 个 IP 夹具）+ M2（3 个夹具、16 条**无界归纳**定理，见 §12）+ M3（2 个证明携带包，见 §13）。整个 Phase24（FR192–FR201）已结项，与本 FR 无依赖关系。
+> **编号：** FR201 / NFR99 已被 Phase24 占用；本 FR 草稿建议在 Phase 25 正式登记时使用 **FR202**，并配 NFR14 风险记录（见 [`nfr14-risk-fr202-lean4-model-proof-m0.md`](../_agile-output/implementation-artifacts/nfr14-risk-fr202-lean4-model-proof-m0.md)，M1 / M2 / M3 增补在同文件末节）。
 > **能力边界与宣称纪律**以本文为准；任何对外表述必须落在「可说」列，并附证据路径。
 
 ## 1. 能力（M1，已实现于本仓）
@@ -100,7 +100,7 @@
 | 「`just lean-check` 可复现 4 个夹具的生成、编译与公理审计」 | 需要 Lean 4.35.0；缺工具即失败 | 「已接入 CI 默认门禁」 |
 | 「计数器的 `ovf`、FIFO 的容量/指针不变量、timer 的无配置不触发，已在 Lean 模型上**对任意周期数**成立」（M2，16 条定理） | 前置条件是「从 `reset` 起」；每条定理的输入类写在该文件头部；**不**含 RTL 等价 | 「sby 已证明」「IP 功能已无界验证」 |
 | 「`just lean-induction-check` 可复现 M2 归纳证明与公理审计」 | 需要 Lean 4.35.0；`sby`/`yosys`/`z3` 缺失时只打印缺口，不伪造求解器证据 | 「不变量由 sby 发现并证明」 |
-| 「证明包可离线复检（`#print axioms`）」 | 同版本工具链 | 「经过形式化验证的 IP 可直接流片」 |
+| 「counter / sync_fifo 的证明携带包内容可由 `just lean-pack-check` 与包内 `recheck.sh` 离线复检」 | 同版本工具链；只覆盖 `CLAIMS.md` 列出的定理；哈希通过 ≠ 证明重新检查（复检靠 `lake build` + 公理 diff） | 「经过形式化验证的 IP 可直接流片」「包已签名」 |
 
 ## 7. 证据与门禁
 
@@ -109,7 +109,7 @@
 - 缺工具行为：`lake`/`lean`/`cargo` 任一缺失 → **非零**；`BITLOOM_LEAN_FORCE_MISSING=1` → 非零；版本与 `lean-toolchain` 不符 → 非零。**不存在静默跳过**。
 - 生成物漂移：逐夹具重新生成并与检出物 `diff`，不一致即失败。
 - 源码卫生：拒绝 `sorry` / `admit` / `axiom` 声明；拒绝白名单外公理。
-- 证据归档：`_agile-output/test-artifacts/fr202-m1/`（`fr202_*/lake-build.txt`、`axioms.txt`、`gen-diff.txt`、`lean-version.txt`，以及 `forced-missing.txt` / `no-toolchain.txt` 失败模式日志）、`_agile-output/test-artifacts/fr202-m2/`（`fr202_*/lake-build.txt`、`axioms.txt`、`sorry-scan.txt`、`axiom-scan.txt`、`just-lean-induction-check.txt`、`forced-missing.txt`、`no-toolchain.txt`）。M0 证据仍在 `_agile-output/test-artifacts/fr202-m0/`。
+- 证据归档：`_agile-output/test-artifacts/fr202-m1/`（`fr202_*/lake-build.txt`、`axioms.txt`、`gen-diff.txt`、`lean-version.txt`，以及 `forced-missing.txt` / `no-toolchain.txt` 失败模式日志）、`_agile-output/test-artifacts/fr202-m2/`（`fr202_*/lake-build.txt`、`axioms.txt`、`sorry-scan.txt`、`axiom-scan.txt`、`just-lean-induction-check.txt`、`forced-missing.txt`、`no-toolchain.txt`）、`_agile-output/test-artifacts/fr202-m3/`（包构建 / check / 离线复检 / 5 个失败模式日志）。M0 证据仍在 `_agile-output/test-artifacts/fr202-m0/`。
 
 ## 8. 与既有 FR 的隔离
 
@@ -145,7 +145,7 @@
 ## 11. 未决与下一步（不属 M1 / M2）
 
 - M2 已在 §12 交付（3 个夹具 / 16 条无界定理）；其中**不变量发现**因沙箱缺 `sby`/`yosys`/`z3` 而全部手工完成。
-- M3：证明携带 IP 包（`lean/` + `axioms.txt` + `evidence.json` + 复检脚本）并接入 `docs/ip/*` 声明卡。
+- M3 已在 §13 交付：counter 与 sync_fifo 的证明携带包（`_agile-output/proof-packs/`），入口 `just lean-pack` / `just lean-pack-check`，声明卡 `docs/ip/fr202-{counter,sync-fifo}-proof-pack.md`。
 - M4（研究）：Verilog 子集语义 / 结构等价；需新合同与 NFR14 记录，不承诺产品化。
 - 已知建模缺口（需新合同）：实例参数（`params`）未进入模型、双端口存储、多时钟。
 
@@ -219,3 +219,70 @@
 4. 独立入口 `just lean-induction-check`（`scripts/lean-induction-check.sh`），缺工具 / `BITLOOM_LEAN_FORCE_MISSING=1` / 版本不符 → 非零；未接入 `just test` / `just check`。✅
 5. 本文列出 M2 已证无界性质、前置条件与仍未覆盖部分；M2 **无公开 API 变化**（Rust 零改动，无新符号，不触发 FR142 登记）。✅
 6. 运行证据归档 `_agile-output/test-artifacts/fr202-m2/`。✅
+
+## 13. M3 — 证明携带 IP 包（本仓已满足）
+
+**做法：** 把每个夹具的模型、手写规格、M1/M2 证明、公理证据面与构建数据打成一个**自包含证据包**，放在 `_agile-output/proof-packs/<pack>/`，随仓库一起提交；另有一份面向人的**声明卡**（可说 / 须限定 / 禁止说）。包不引入新的证明能力，只把既有 M1/M2 结果变成可交付、可离线复检的产物。
+
+**入口：**
+
+| 入口 | 脚本 | 作用 |
+| --- | --- | --- |
+| `just lean-pack` | `scripts/lean-pack.sh` | 重建包：`lake build` → 捕获 `#print axioms` → 校验定理覆盖与公理策略 → 复制源文件 → 生成 `CLAIMS.md` / `MANIFEST.json` / `MANIFEST.sha256` / `recheck.sh`；证据写 `_agile-output/test-artifacts/fr202-m3/` |
+| `just lean-pack-check` | `scripts/lean-pack.sh --check` | 校验已提交的包：`MANIFEST.json` ↔ `MANIFEST.sha256` 一致、逐文件 sha256 一致、包内 `src/` 与夹具**逐字节**同步、重新 `#print axioms` 与 `axioms.txt` **逐字节**一致 |
+| 包内 `recheck.sh` | 生成 | 离线复检：哈希 → `lake build`（包内副本）→ 公理捕获 diff |
+
+两者都**不在** `just test` / `just check` 内（与 FR119 的 `sby` 同构）。
+
+**数据驱动：** 每个夹具一个 `pack.env`（`PACK_NAME` / `PACKAGE` / `MODEL` / `SPEC` / `PROOFS` / `AXIOMS` / `CARD` / `SUMMARY`）；定理清单**不写在 `pack.env`**，而是从 `fixture.env`（M1）与 `induction.env`（M2）继承，因此包无法声张门禁未检查的定理。
+
+**包结构：**
+
+| 文件 | 含义 |
+| --- | --- |
+| `src/` | 夹具源文件逐字节副本（含生成模型、手写规格、证明、公理模块、`lakefile.toml`、`lean-toolchain`、三个 env 文件） |
+| `axioms.txt` | 捕获的 `#print axioms` 输出（按模块分段），check 模式用重建输出逐字节比对 |
+| `CLAIMS.md` | 由门禁生成的定理清单、公理面与「未宣称」段 |
+| `MANIFEST.json` | 包身份、`theorems.m1/m2`、公理白名单、工具链与 Lean 版本、逐文件 sha256 与源路径（仓库相对） |
+| `MANIFEST.sha256` | `MANIFEST.json` 的 sha256（`sha256sum -c` 格式），防止手改 manifest |
+| `recheck.sh` | 离线复检脚本 |
+| `evidence/gen-diff.txt` | `BITLOOM_PACK_REGEN=1` 时的生成物漂移结果；未设置时写明「由 `lean-check` 负责确定性」 |
+
+**已交付的包（2 个）：**
+
+| 包 | 夹具 | M1 | M2 | 声明卡 |
+| --- | --- | --- | --- | --- |
+| `fr202-counter-proof-pack` | `fr202_counter` | 4 | 6 | [`docs/ip/fr202-counter-proof-pack.md`](ip/fr202-counter-proof-pack.md) |
+| `fr202-sync-fifo-proof-pack` | `fr202_sync_fifo` | 5 | 5 | [`docs/ip/fr202-sync-fifo-proof-pack.md`](ip/fr202-sync-fifo-proof-pack.md) |
+
+**失败语义（实测均非零，日志见 `_agile-output/test-artifacts/fr202-m3/`）：**
+
+| 情形 | 行为 |
+| --- | --- |
+| `lake` / `lean` / `sha256sum` / `python3` 缺失 | 非零，不生成、不通过 |
+| `BITLOOM_LEAN_FORCE_MISSING=1` | 非零 |
+| `lean-toolchain` 与实测版本不符 | 非零 |
+| 包内文件内容被改（哈希不符） | 非零（`hash mismatch for <file>`） |
+| `MANIFEST.json` 与 `MANIFEST.sha256` 不符 | 非零 |
+| 包内 `src/` 落后于夹具（即使哈希自洽） | 非零（`pack copy of <file> is stale`） |
+| `axioms.txt` 与重建捕获不符（即使哈希自洽） | 非零（`axiom capture drifted`） |
+| 定理缺 `#print axioms` 行 / `sorryAx` / `_native.bv_decide.ax_*` / 白名单外公理 | 非零 |
+| 声明卡 `CARD` 路径不存在 | 非零 |
+
+**边界（不得越界宣称）：**
+
+- 包证明的仍是**Lean 模型**，不是生成的 Verilog/FIRRTL/Chisel/SystemC，也不是 Rust `tick`。
+- 包是**内容可复检**的证据，不是签名产物；`recheck.sh` 通过 ≠ 跨机器可复现（要求同版本 Lean 4.35.0 与 `lake`）。
+- 只有 2 个包（counter / sync_fifo）；timer 与 crc8_lut **没有** pack（timer 无 CSR 驱动模型，crc8 无 M2 定理），不得表述为「全部 IP 都有证明包」。
+- 包**不含**任何 `sby` / Yosys / z3 证据；不变量仍为手工构造。
+- M3 **不改** Rust 生成器与公开 API（FR142 无新增符号）、不改包版本、不发布。
+
+### 13.1 M3 验收（本仓已满足）
+
+1. 2 个夹具各有 `pack.env`，包内容自包含且与夹具逐字节同步。✅
+2. `just lean-pack` 可重建且**确定性**：连续两次重建 `MANIFEST.sha256` 不变。✅
+3. `just lean-pack-check` 全绿；篡改文件、伪造自洽哈希后的漂移、夹具更新导致的陈旧副本、缺工具、`FORCE_MISSING` 全部非零。✅
+4. 定理清单从 `fixture.env` / `induction.env` 继承，包不能自增定理；公理策略与 M1/M2 门禁一致。✅
+5. 两份声明卡写明「可说 / 须限定 / 禁止说」；本文 §11 与 §7 同步指向 M3 产物。✅
+6. 运行证据归档 `_agile-output/test-artifacts/fr202-m3/`（含包构建、check、离线复检与 5 个失败模式日志）。✅
+
