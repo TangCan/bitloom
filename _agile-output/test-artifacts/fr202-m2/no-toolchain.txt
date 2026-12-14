@@ -1,0 +1,4 @@
+lean-induction-check: FR202 M2 unbounded/inductive proof gate
+lean-induction-check: fixtures=/workspace/bitloom-v5gjniqa/crates/bitloom-lean/fixtures
+lean-induction-check: evidence dir=/tmp/bitloom-lean-induction-check.akeDwm
+error: lake not found on PATH; install the pinned Lean toolchain (see docs/fr202-lean4-model-proof.md); refusing silent success

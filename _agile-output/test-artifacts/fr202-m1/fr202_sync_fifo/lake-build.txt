@@ -1,7 +1,13 @@
-ℹ [5/6] Replayed Axioms
+ℹ [5/8] Replayed Axioms
 info: Axioms.lean:7:0: 'Fr202SyncFifo.reset_clears_registers' depends on axioms: [propext]
 info: Axioms.lean:8:0: 'Fr202SyncFifo.reset_reports_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Axioms.lean:9:0: 'Fr202SyncFifo.empty_iff_occupancy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Axioms.lean:10:0: 'Fr202SyncFifo.full_iff_occupancy_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Axioms.lean:11:0: 'Fr202SyncFifo.idle_keeps_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (6 jobs).
+ℹ [7/8] Replayed InductionAxioms
+info: InductionAxioms.lean:10:0: 'Fr202SyncFifo.fifoInv_reset' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:11:0: 'Fr202SyncFifo.fifoInv_step' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:12:0: 'Fr202SyncFifo.fifoInv_all' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:13:0: 'Fr202SyncFifo.occupancy_bounded' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:14:0: 'Fr202SyncFifo.pointers_track_occupancy' depends on axioms: [propext, Quot.sound]
+Build completed successfully (8 jobs).

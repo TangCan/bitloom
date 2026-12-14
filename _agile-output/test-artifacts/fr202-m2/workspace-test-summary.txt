@@ -1,0 +1,15 @@
+# FR202 M2 — workspace test summary (2026-12-14)
+
+命令：`cargo test --workspace --no-fail-fast`（exit=101；失败均为缺失外部工具，与 M2 改动无关）
+
+结果块=502 passed=1845 failed=90 ignored=56
+
+定向：`cargo test -p bitloom-lean` → 11 passed; 0 failed
+
+失败成因抽样：
+FR194 RTL tool required and version probe must complete within 60s: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+iverilog exit status: 127: timeout: failed to run command ‘iverilog’: 没有那个文件或目录
+required real RTL tool missing: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+spawn make: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+timeout: failed to run command ‘iverilog’: 没有那个文件或目录
+TOOL ERROR: iverilog required on PATH for explicit RTL test: Os { code: 2, kind: NotFound, message: "No such file or directory" }

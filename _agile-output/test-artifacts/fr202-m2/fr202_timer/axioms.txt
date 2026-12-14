@@ -1,0 +1,5 @@
+'Fr202Timer.idleRun_stays_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202Timer.idle_never_fires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202Timer.idle_never_responds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202Timer.resetRun_stays_zero' depends on axioms: [propext, Quot.sound]
+'Fr202Timer.reset_never_fires' depends on axioms: [propext, Classical.choice, Quot.sound]

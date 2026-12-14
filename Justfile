@@ -45,6 +45,13 @@ formal-sby-check:
 lean-check:
 	bash scripts/lean-check.sh
 
+# FR202 M2: Lean 4 unbounded/inductive properties (model-level evidence only).
+# Data-driven over crates/bitloom-lean/fixtures/*/induction.env.
+# Not part of default `just test`. Missing lean/lake → non-zero (never silent success).
+# Refuses sorryAx and natively-evaluated bv_decide axioms.
+lean-induction-check:
+	bash scripts/lean-induction-check.sh
+
 # FR137: external CIRCT compile gate (firtool-1.155.0 / AD-9; ≠ FR129 in-tree alone).
 # Not part of default `just test`. Missing/mismatched firtool → non-zero (never silent skip).
 circt-external-check:

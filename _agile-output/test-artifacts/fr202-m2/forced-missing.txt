@@ -1,0 +1,6 @@
+bash scripts/lean-induction-check.sh
+lean-induction-check: FR202 M2 unbounded/inductive proof gate
+lean-induction-check: fixtures=/workspace/bitloom-v5gjniqa/crates/bitloom-lean/fixtures
+lean-induction-check: evidence dir=/tmp/bitloom-lean-induction-check.ngjcUd
+error: Lean toolchain unavailable (BITLOOM_LEAN_FORCE_MISSING=1); refusing silent success
+error: Recipe `lean-induction-check` failed on line 53 with exit code 1

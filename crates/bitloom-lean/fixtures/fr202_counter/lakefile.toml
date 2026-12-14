@@ -4,4 +4,4 @@ defaultTargets = ["Axioms"]
 
 [[lean_lib]]
 name = "Axioms"
-globs = ["Axioms", "Proofs", "CounterSpec", "LeanCounter"]
+globs = ["Axioms", "Proofs", "CounterSpec", "LeanCounter", "Induction", "InductionAxioms"]

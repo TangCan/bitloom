@@ -1,6 +1,12 @@
-ℹ [5/6] Replayed Axioms
+ℹ [5/8] Replayed Axioms
 info: Axioms.lean:7:0: 'Fr202Timer.reset_is_zero_state' depends on axioms: [propext, Quot.sound]
 info: Axioms.lean:8:0: 'Fr202Timer.reset_cancels_match_event' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Axioms.lean:9:0: 'Fr202Timer.reset_clears_rsp_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Axioms.lean:10:0: 'Fr202Timer.reset_stops_timer' depends on axioms: [propext, Quot.sound]
-Build completed successfully (6 jobs).
+ℹ [7/8] Replayed InductionAxioms
+info: InductionAxioms.lean:7:0: 'Fr202Timer.idleRun_stays_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: InductionAxioms.lean:8:0: 'Fr202Timer.idle_never_fires' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: InductionAxioms.lean:9:0: 'Fr202Timer.idle_never_responds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: InductionAxioms.lean:10:0: 'Fr202Timer.resetRun_stays_zero' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:11:0: 'Fr202Timer.reset_never_fires' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8 jobs).

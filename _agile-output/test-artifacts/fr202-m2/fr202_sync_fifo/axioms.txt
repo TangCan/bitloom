@@ -1,0 +1,5 @@
+'Fr202SyncFifo.fifoInv_reset' depends on axioms: [propext, Quot.sound]
+'Fr202SyncFifo.fifoInv_step' depends on axioms: [propext, Quot.sound]
+'Fr202SyncFifo.fifoInv_all' depends on axioms: [propext, Quot.sound]
+'Fr202SyncFifo.occupancy_bounded' depends on axioms: [propext, Quot.sound]
+'Fr202SyncFifo.pointers_track_occupancy' depends on axioms: [propext, Quot.sound]

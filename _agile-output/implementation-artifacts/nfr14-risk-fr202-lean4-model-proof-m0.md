@@ -118,10 +118,42 @@
 
 ---
 
+### M2 范围与关闭条件（2026-12-14 追加）
+
+**M2 范围：** 把 M1 的有界性质提升为**无界归纳**性质。3 个夹具（`fr202_counter` / `fr202_sync_fifo` / `fr202_timer`）各新增 `Induction.lean` + `InductionAxioms.lean` + `induction.env`，共 16 条定理；无界量化由 `induction` 关闭，归纳步在**有限闭式**目标上用 `simp` / `decide` 关闭。
+
+**M2 新增失败语义（门禁 `scripts/lean-induction-check.sh`）：**
+
+- `sorry` / `admit` / `axiom` 声明出现在归纳模块 → 非零。
+- `#print axioms` 出现 `sorryAx` → 非零。
+- `#print axioms` 出现 `_native.bv_decide.ax_*` → 非零（Lean 4.35.0 的 `bv_decide` 经 `Lean.Meta.nativeEqTrue` 追加「编译执行证书 = true」公理；归纳证明不得借此关闭）。
+- 白名单外公理 → 非零；`lake`/`lean` 缺失或 `BITLOOM_LEAN_FORCE_MISSING=1` 或版本与 `lean-toolchain` 不符 → 非零。
+- 缺 `induction.env` 对应文件（`Induction.lean` / `InductionAxioms.lean`）→ 非零。
+
+**M2 边界（不得越界宣称）：**
+
+- **不变量发现存在工具缺口**：本沙箱 `sby` / `yosys` / `z3` 均缺失，不变量全部手工构造；**没有** `sby` 证据，也不得表述为「sby 证明」。门禁每次运行打印该缺口。
+- 归纳步只对**有限闭式字母表**穷举（FIFO 1024 组合）；存储内容、32 位数据通路等巨大状态空间的 k-归纳**未交付**。
+- timer 只证到期语义的**负面一半**（无配置不触发）与复位支配；**正面到期**（到 `COMPARE` 触发一次并自停）需要 CSR 驱动模型，未覆盖。
+- FIFO 只证容量与指针/占用一致性；**数据完整性**未证。
+- `fr202_crc8_lut` 无 M2 定理（M1 的读延迟契约仍在）。
+- 全部定理仍只关于 Lean 模型，不是 RTL 等价；M2 不改 Rust 与公开 API，不触发 FR142 登记。
+
+**M2 关闭条件（勾选）：**
+
+- [x] 3 个夹具给出无界归纳陈述，前置条件写明（从 `reset` 起 / 输入类固定）
+- [x] 归纳步由 `induction` + `simp`/`decide` 关闭；未用 `sorry`、未新增 `axiom`
+- [x] `#print axioms` 只剩 `propext` / `Quot.sound` / `Classical.choice`；无 `_native.bv_decide.ax_*`
+- [x] 独立入口 `just lean-induction-check`；缺工具仍非零；默认 `just test` 不受影响
+- [x] FR202 §12 写明已证无界性质、前置条件、未覆盖部分；FR142 无新增符号
+- [x] M2 证据归档 `_agile-output/test-artifacts/fr202-m2/`
+
+---
+
 ## 门禁一句话
 
 **缺本记录 ⇒ 不得把 FR202 M1+ 标 `ready`；M0 的实现也不构成 FR202 立项获批。**  
-**FR202 完成面 = (B) Lean 4 模型级证明；不得以 Lean 证明冒充 RTL 正确性；不得以本 FR 关闭 FR100 / FR119 / FR85 / FR112 / FR159 / FR103 / FR137 / FR164；缺工具不得 silent 成功。**
+**FR202 完成面 = (B) Lean 4 模型级证明；不得以 Lean 证明冒充 RTL 正确性；不得以本 FR 关闭 FR100 / FR119 / FR85 / FR112 / FR159 / FR103 / FR137 / FR164；缺工具不得 silent 成功；M2 归纳定理不得依赖 `_native.bv_decide.ax_*` 或 `sorryAx`。**
 
 ---
 
@@ -132,4 +164,4 @@
 - 能力与宣称口径：`docs/fr202-lean4-model-proof.md`
 - API 表面：`docs/public-api-1-0-surface.md`（`bitloom-lean` / `gen-lean` 小节）
 - 边界：`docs/backend-boundary-evidence-2026-09-20.md`；`docs/fr47-dual-sim-generation.md`
-- 证据：`_agile-output/test-artifacts/fr202-m0/`（M0）、`_agile-output/test-artifacts/fr202-m1/`（M1）
+- 证据：`_agile-output/test-artifacts/fr202-m0/`（M0）、`_agile-output/test-artifacts/fr202-m1/`（M1）、`_agile-output/test-artifacts/fr202-m2/`（M2 无界归纳）

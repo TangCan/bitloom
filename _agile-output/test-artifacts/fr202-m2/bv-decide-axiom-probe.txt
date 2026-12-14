@@ -1,0 +1,11 @@
+# probe: FIFO occupancy induction step closed with bv_decide (not used by the gate)
+# Lean 4.35.0: bv_decide adds *_native.bv_decide.ax_* axioms via Lean.Meta.nativeEqTrue
+
+'Fr202SyncFifo.probe_capInv_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ probe_capInv_step._native.bv_decide.ax_1_10,
+ probe_capInv_step._native.bv_decide.ax_1_15,
+ probe_capInv_step._native.bv_decide.ax_1_20,
+ probe_capInv_step._native.bv_decide.ax_1_25,
+ probe_capInv_step._native.bv_decide.ax_1_5]

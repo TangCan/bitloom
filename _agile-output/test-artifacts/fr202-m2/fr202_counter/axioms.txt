@@ -1,0 +1,6 @@
+'Fr202Counter.specCount_add_256' depends on axioms: [propext, Quot.sound]
+'Fr202Counter.run_periodic' depends on axioms: [propext, Quot.sound]
+'Fr202Counter.run_254' depends on axioms: [propext]
+'Fr202Counter.ovf_at_every_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202Counter.ovf_not_at_cycle_multiple' depends on axioms: [propext, Quot.sound]
+'Fr202Counter.wrap_predicts_zero' depends on axioms: [propext, Quot.sound]

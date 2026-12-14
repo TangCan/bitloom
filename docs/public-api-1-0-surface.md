@@ -119,6 +119,8 @@ Internal modules and undocumented `pub` items are **not** promised.
 
 **M1 行为扩展（无新增公开符号）：** `emit*` 现在接受全部 20 个 `AssignExpr` 与全部 5 类 `Stmt`（`Instance` 扁平化、`MemDecl`/`MemWrite`/`SyncReadMem` 读延迟、`init`）；此前返回 `E0013`/`E0002`/`E0006` 的设计现在会生成模型。行为变化按 additive 处理，不构成 breaking change；`E0013` 不再是可达诊断码。
 
+**M2（无公开 API 变化，无需登记）：** M2 只新增夹具内的 Lean 文件（`fixtures/*/Induction.lean` / `InductionAxioms.lean` / `induction.env`）与独立门禁 `scripts/lean-induction-check.sh`（`just lean-induction-check`）。生成器、`emit*`、`LeanGenError`、CLI 动词与 `MODEL_SUBSET` 取值**均未改动**，Rust 代码零改动 → 不产生新符号、不改 SemVer 面。
+
 **Not** in this expand: 生成证明、生成 `lakefile.toml` / `lean-toolchain`、设计 crate 依赖 `bitloom-lean`（forbidden — **AD-6**）、`bitloom-lean` 的 crates.io 发布（M0/M1 **未发布**；发布不在 FR202 授权内）、多时钟/CDC 语义、`width > 64` 与 `bitloom-sim` 的等价性声明。
 
 **SemVer honesty (FR143):** additive → **minor**；本仓树内不因新增符号自行改包版本，发布时按 minor 处理。API 表面扩大**不**等于 FR202 已交付，也不关闭任何既有 FR。
