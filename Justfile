@@ -52,6 +52,18 @@ lean-check:
 lean-induction-check:
 	bash scripts/lean-induction-check.sh
 
+# FR202 M3: (re)build the proof-carrying IP packs under _agile-output/proof-packs/.
+# Data-driven over crates/bitloom-lean/fixtures/*/pack.env. Writes evidence to
+# _agile-output/test-artifacts/fr202-m3/. Missing lean/lake → non-zero.
+# BITLOOM_PACK_REGEN=1 additionally regenerates the model and records gen-diff.
+lean-pack:
+	bash scripts/lean-pack.sh
+
+# FR202 M3: verify the checked-in packs (hashes, staleness, axiom capture diff).
+# Not part of default `just test`. Any mismatch → non-zero.
+lean-pack-check:
+	bash scripts/lean-pack.sh --check
+
 # FR137: external CIRCT compile gate (firtool-1.155.0 / AD-9; ≠ FR129 in-tree alone).
 # Not part of default `just test`. Missing/mismatched firtool → non-zero (never silent skip).
 circt-external-check:
