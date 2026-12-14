@@ -1,0 +1,28 @@
+FR202 M1 — 默认工作区测试（`cargo test --workspace --no-fail-fast`）汇总
+=========================================================================
+
+命令：cargo test --workspace --no-fail-fast
+退出码：101（存在既有环境缺工具导致的失败；与 FR202 改动无关）
+结果块：502
+合计：1846 passed / 89 failed / 56 ignored
+
+M0 基线（同类环境）：1836 passed / 91 failed / 56 ignored。
+差异来自新增夹具测试（+）与环境缺工具用例的波动（-）。
+
+失败归类（89 条）：
+- 88 条：缺 iverilog / vvp / verilator / make / firtool / SystemC 等外部工具，
+  或被这些工具缺失连带（FR195 real-RTL、FR193 AXI、FR197/FR198 系统级、FR200 外部试点等）。
+- 1 条：p0_real_rtl_three_instances_preserve_independent_state（fr195_param_sync_fifo.rs:976）
+  同样是 iverilog 版本探测缺失导致（`FR195 RTL tool required`）。
+- 另有 FR197 层次化边界（native/generated hierarchy 明确 unsupported）用例按设计忽略或失败。
+
+bitloom-lean / lean_* 相关测试全部通过：
+- bitloom-lean：1 unit + 11 integration = 12 passed
+- lean_counter：2 passed
+- lean_sync_fifo：1 passed
+- lean_timer：1 passed
+- lean_crc8_lut：1 passed
+合计 17 passed / 0 failed。
+
+结论：默认 `just test`（= `cargo test --workspace`）未接入 Lean 门禁；FR202 M1 改动只新增
+通过用例，未引入新的失败类别。

@@ -1,0 +1,1 @@
+wrote Lean model /workspace/bitloom-v5gjniqa/_agile-output/test-artifacts/fr202-m1/fr202_sync_fifo/generated/SyncFifo.lean

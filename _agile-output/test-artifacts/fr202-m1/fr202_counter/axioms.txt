@@ -1,0 +1,4 @@
+'Fr202Counter.reset_clears' depends on axioms: [propext]
+'Fr202Counter.step_increments' depends on axioms: [propext]
+'Fr202Counter.ovf_predicts_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202Counter.run_matches_spec' depends on axioms: [propext]

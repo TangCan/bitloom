@@ -170,7 +170,7 @@ enum Commands {
         #[arg(long, default_value = ".")]
         manifest_dir: PathBuf,
     },
-    /// Generate a Lean 4 transition model from FrozenHir (FR202 M0; model-level evidence only).
+    /// Generate a Lean 4 transition model from FrozenHir (FR202 M1; model-level evidence only).
     GenLean {
         /// Cargo package that exports `rhdl_elaborate()` (design crate / example).
         #[arg(long)]
@@ -1180,7 +1180,7 @@ fn main() {
             let workspace = fs::canonicalize(&manifest_dir).unwrap_or(manifest_dir);
             if !use_dev_path_backends(&workspace) {
                 eprintln!(
-                    "error: gen-lean requires an in-repo checkout (bitloom-lean has no crates.io release yet; FR202 M0)"
+                    "error: gen-lean requires an in-repo checkout (bitloom-lean has no crates.io release yet; FR202 M1)"
                 );
                 std::process::exit(1);
             }

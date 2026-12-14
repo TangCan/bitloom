@@ -12,8 +12,8 @@
 | 项 | 填写 |
 | --- | --- |
 | 覆盖 FR / Epic | FR202（草稿）/ 未立项；NFR14；对照 FR100、FR119、FR85、FR112、FR103、FR142 |
-| 记录日期 | 2026-12-14 |
-| 状态 | **M0 implemented（未 commit、未 publish）**；FR202 本身仍为 **draft** |
+| 记录日期 | 2026-12-14（M0）；2026-12-14 追加 M1 |
+| 状态 | **M1 implemented（未 commit、未 publish）**；FR202 本身仍为 **draft** |
 | 选定绑定 | **(B) Lean 4 模型级证明绑定**（模型由 FrozenHir 机械生成；证明为手写规格 + 内核检查） |
 
 ### (a) 上游约束
@@ -89,6 +89,35 @@
 
 ---
 
+### M1 范围与关闭条件（2026-12-14 追加）
+
+**M1 范围：** 20 个 `AssignExpr` 全覆盖（穷举 match + 逐变体发射测试）；5 类 `Stmt` 全覆盖（`Instance` 扁平化、`MemDecl`/`MemWrite`/`SyncReadMem` 读级、`init`）；4 个 IP 夹具（`fr202_counter`、`fr202_sync_fifo`、`fr202_timer`、`fr202_crc8_lut`）各带手写独立规格与 ≥1 条核心定理，共 18 条定理。
+
+**M1 新增失败语义：**
+
+- `E0014` 多时钟/多复位（实例连接链上出现第二个时钟域）→ 非零、不生成模型；freeze 侧对单模块双时钟先以 `rhdl::E0120` 拒绝。
+- `E0015` 扁平化命名冲突 / 存储规模超限（init > 65536 词、地址 > 32 位）→ 非零、不生成。
+- `E0012` 组合环（含跨实例）→ 非零、不生成不可收敛模型。
+- 门禁脚本改为**数据驱动多夹具**：`fixtures/*/fixture.env` 决定包名、模型文件、定理清单与前缀；新增夹具不改脚本。
+
+**M1 边界（不得越界宣称）：**
+
+- 层次化是**模型层扁平化**，`bitloom-sim` 的 `Sim::new` 明确拒绝层次化，因此**没有** `tick` 预言机；不得表述为「层次化仿真与 RTL 等价」。
+- 存储：`Mem` 异步读、`SyncReadMem` 读延迟 1 沿、单写口、复位不清存储；越界读 0 / 越界写丢弃。双端口存储、实例参数（`params`）未建模。
+- `width > 64` 时 `BitVec` 与 `u64` 仿真不等价，**不**声明等价性；TCM 仍只来自 Lean 内核。
+- 生成文件固定 `set_option maxRecDepth 10000`、结构体仅 `deriving Repr`；这是生成约定，不构成语义。
+
+**M1 关闭条件（勾选）：**
+
+- [x] 20 个 `AssignExpr` 逐一有生成覆盖 + 穷举 match（编译期不漏类型）
+- [x] 5 类 `Stmt` 覆盖（含实例扁平化与存储）
+- [x] 4 个夹具 `lake build` 通过；规格手写、非同源；`#print axioms` 仅标准公理、无 `sorry`
+- [x] 逐夹具 `gen-diff` 为 0；sorry/axiom 扫描干净；缺工具仍非零；默认 `just test` 不依赖 Lean
+- [x] FR202 写明 M1 覆盖范围、仍不支持项与宣称口径；FR142 注明无新增符号
+- [x] M1 证据归档 `_agile-output/test-artifacts/fr202-m1/`
+
+---
+
 ## 门禁一句话
 
 **缺本记录 ⇒ 不得把 FR202 M1+ 标 `ready`；M0 的实现也不构成 FR202 立项获批。**  
@@ -103,4 +132,4 @@
 - 能力与宣称口径：`docs/fr202-lean4-model-proof.md`
 - API 表面：`docs/public-api-1-0-surface.md`（`bitloom-lean` / `gen-lean` 小节）
 - 边界：`docs/backend-boundary-evidence-2026-09-20.md`；`docs/fr47-dual-sim-generation.md`
-- 证据：`_agile-output/test-artifacts/fr202-m0/`
+- 证据：`_agile-output/test-artifacts/fr202-m0/`（M0）、`_agile-output/test-artifacts/fr202-m1/`（M1）

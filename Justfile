@@ -39,7 +39,8 @@ formal-sva-check:
 formal-sby-check:
 	bash scripts/formal-sby-check.sh
 
-# FR202 M0: FrozenHir → Lean 4 model + kernel-checked proofs (model-level evidence only).
+# FR202 M1: FrozenHir → Lean 4 model + kernel-checked proofs (model-level evidence only).
+# Data-driven over crates/bitloom-lean/fixtures/*/fixture.env.
 # Not part of default `just test`. Missing lean/lake → non-zero (never silent success).
 lean-check:
 	bash scripts/lean-check.sh

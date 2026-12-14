@@ -35,7 +35,7 @@ Documented `cargo bitloom` / `cargo-bitloom` subcommands (names may gain aliases
 | `gen-func` | Functional-sim crate emit |
 | `gen-cycle` | Cycle-accurate emit path |
 | `gen-tlm` / `gen-tlm-at` | SystemC TLM emit |
-| `gen-lean` | Lean 4 transition-model emit (FR202 M0; model-level evidence only) |
+| `gen-lean` | Lean 4 transition-model emit (FR202 M1; model-level evidence only) |
 | `visualize` | Hierarchy / timing viz |
 | `doc` | Doc emit helper |
 | `wave` | Waveform artifacts |
@@ -102,7 +102,7 @@ Internal modules and undocumented `pub` items are **not** promised.
 
 **SemVer honesty (FR143):** FR190 is **additive** beyond FR183 → **minor** on the next `bitloom-firrtl` publish that cuts after this revision. See [`docs/fr190-further-fr142-api-expand.md`](fr190-further-fr142-api-expand.md). Workspace **1.1.0** (2026-09-14) is that minor cut — see [`docs/bitloom-1-1-0-release.md`](bitloom-1-1-0-release.md).
 
-### `bitloom-lean` — FR202 M0 显式追加（maintainer / toolchain）
+### `bitloom-lean` — FR202 M0 / M1 显式追加（maintainer / toolchain）
 
 **Promoted (additive · FR202 draft):** the following documented entries are **in-surface** as a maintainer/toolchain interop surface:
 
@@ -112,12 +112,14 @@ Internal modules and undocumented `pub` items are **not** promised.
 | `emit_source` | FrozenHir → Lean 4 模型文本（不写盘） |
 | `emit_project` | 写 `<out_dir>/<Abi>.lean` 并返回路径（不生成 lakefile / 证明） |
 | `LEAN_TOOLCHAIN` | 固定 Lean 工具链（`leanprover/lean4:v4.35.0`） |
-| `MODEL_SUBSET` / `SUPPORTED_EXPRS` | M0 子集与支持表达式的机器可读说明 |
-| `LeanGenError` / `LeanGenError::code` | 稳定诊断码（`bitloom-lean::E000…`） |
+| `MODEL_SUBSET` / `SUPPORTED_EXPRS` | 子集与表达式覆盖的机器可读说明（M1：全部 20 个 `AssignExpr`；常量取值随 M1 更新，**未新增符号**） |
+| `LeanGenError` / `LeanGenError::code` | 稳定诊断码（`bitloom-lean::E000…`，M1 新增 `E0014` 多时钟/多复位、`E0015` 扁平化命名/存储规模） |
 | `lean_module_name` | ABI 名 → Lean 模块名（`[A-Za-z0-9_]`） |
-| CLI `gen-lean` | 由设计包 `rhdl_elaborate()` 生成模型 |
+| CLI `gen-lean` | 由设计包 `rhdl_elaborate()` 生成模型（M1 覆盖层次化与存储，动词不变） |
 
-**Not** in this expand: 生成证明、生成 `lakefile.toml` / `lean-toolchain`、设计 crate 依赖 `bitloom-lean`（forbidden — **AD-6**）、`bitloom-lean` 的 crates.io 发布（M0 **未发布**；发布不在 FR202 授权内）。
+**M1 行为扩展（无新增公开符号）：** `emit*` 现在接受全部 20 个 `AssignExpr` 与全部 5 类 `Stmt`（`Instance` 扁平化、`MemDecl`/`MemWrite`/`SyncReadMem` 读延迟、`init`）；此前返回 `E0013`/`E0002`/`E0006` 的设计现在会生成模型。行为变化按 additive 处理，不构成 breaking change；`E0013` 不再是可达诊断码。
+
+**Not** in this expand: 生成证明、生成 `lakefile.toml` / `lean-toolchain`、设计 crate 依赖 `bitloom-lean`（forbidden — **AD-6**）、`bitloom-lean` 的 crates.io 发布（M0/M1 **未发布**；发布不在 FR202 授权内）、多时钟/CDC 语义、`width > 64` 与 `bitloom-sim` 的等价性声明。
 
 **SemVer honesty (FR143):** additive → **minor**；本仓树内不因新增符号自行改包版本，发布时按 minor 处理。API 表面扩大**不**等于 FR202 已交付，也不关闭任何既有 FR。
 

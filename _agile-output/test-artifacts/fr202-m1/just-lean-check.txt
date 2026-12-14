@@ -1,0 +1,76 @@
+bash scripts/lean-check.sh
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+lean-check: FR202 M1 Lean 4 model + kernel-checked proof gate
+lean-check: fixtures=/workspace/bitloom-v5gjniqa/crates/bitloom-lean/fixtures
+lean-check: evidence dir=/workspace/bitloom-v5gjniqa/_agile-output/test-artifacts/fr202-m1
+lean-check: 4 fixture(s): fr202_counter fr202_crc8_lut fr202_sync_fifo fr202_timer 
+lean-check: lake=/workspace/bitloom-v5gjniqa/target/env/elan/bin/lake lean=/workspace/bitloom-v5gjniqa/target/env/elan/bin/lean
+lean-check: [fr202_counter] regenerating model from package lean_counter
+wrote Lean model /workspace/bitloom-v5gjniqa/_agile-output/test-artifacts/fr202-m1/fr202_counter/generated/LeanCounter.lean
+lean-check: [fr202_counter] model matches generator output (LeanCounter.lean)
+lean-check: [fr202_counter] lake build
+ℹ [5/6] Replayed Axioms
+info: Axioms.lean:10:0: 'Fr202Counter.reset_clears' depends on axioms: [propext]
+info: Axioms.lean:11:0: 'Fr202Counter.step_increments' depends on axioms: [propext]
+info: Axioms.lean:12:0: 'Fr202Counter.ovf_predicts_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:13:0: 'Fr202Counter.run_matches_spec' depends on axioms: [propext]
+Build completed successfully (6 jobs).
+lean-check: [fr202_counter] #print axioms
+'Fr202Counter.reset_clears' depends on axioms: [propext]
+'Fr202Counter.step_increments' depends on axioms: [propext]
+'Fr202Counter.ovf_predicts_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202Counter.run_matches_spec' depends on axioms: [propext]
+lean-check: [fr202_counter] OK model=LeanCounter.lean theorems=4
+lean-check: [fr202_crc8_lut] regenerating model from package lean_crc8_lut
+wrote Lean model /workspace/bitloom-v5gjniqa/_agile-output/test-artifacts/fr202-m1/fr202_crc8_lut/generated/Crc8Lut.lean
+lean-check: [fr202_crc8_lut] model matches generator output (Crc8Lut.lean)
+lean-check: [fr202_crc8_lut] lake build
+ℹ [5/6] Replayed Axioms
+info: Axioms.lean:7:0: 'Fr202Crc8Lut.reset_clears_q' depends on axioms: [propext]
+info: Axioms.lean:8:0: 'Fr202Crc8Lut.reset_keeps_table' depends on axioms: [propext]
+info: Axioms.lean:9:0: 'Fr202Crc8Lut.lut_zero_address' depends on axioms: [propext]
+info: Axioms.lean:10:0: 'Fr202Crc8Lut.lut_one_address' depends on axioms: [propext]
+info: Axioms.lean:11:0: 'Fr202Crc8Lut.read_latency_one' depends on axioms: [propext]
+Build completed successfully (6 jobs).
+lean-check: [fr202_crc8_lut] #print axioms
+'Fr202Crc8Lut.reset_clears_q' depends on axioms: [propext]
+'Fr202Crc8Lut.reset_keeps_table' depends on axioms: [propext]
+'Fr202Crc8Lut.lut_zero_address' depends on axioms: [propext]
+'Fr202Crc8Lut.lut_one_address' depends on axioms: [propext]
+'Fr202Crc8Lut.read_latency_one' depends on axioms: [propext]
+lean-check: [fr202_crc8_lut] OK model=Crc8Lut.lean theorems=5
+lean-check: [fr202_sync_fifo] regenerating model from package lean_sync_fifo
+wrote Lean model /workspace/bitloom-v5gjniqa/_agile-output/test-artifacts/fr202-m1/fr202_sync_fifo/generated/SyncFifo.lean
+lean-check: [fr202_sync_fifo] model matches generator output (SyncFifo.lean)
+lean-check: [fr202_sync_fifo] lake build
+ℹ [5/6] Replayed Axioms
+info: Axioms.lean:7:0: 'Fr202SyncFifo.reset_clears_registers' depends on axioms: [propext]
+info: Axioms.lean:8:0: 'Fr202SyncFifo.reset_reports_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:9:0: 'Fr202SyncFifo.empty_iff_occupancy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:10:0: 'Fr202SyncFifo.full_iff_occupancy_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:11:0: 'Fr202SyncFifo.idle_keeps_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6 jobs).
+lean-check: [fr202_sync_fifo] #print axioms
+'Fr202SyncFifo.reset_clears_registers' depends on axioms: [propext]
+'Fr202SyncFifo.reset_reports_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202SyncFifo.empty_iff_occupancy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202SyncFifo.full_iff_occupancy_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202SyncFifo.idle_keeps_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean-check: [fr202_sync_fifo] OK model=SyncFifo.lean theorems=5
+lean-check: [fr202_timer] regenerating model from package lean_timer
+wrote Lean model /workspace/bitloom-v5gjniqa/_agile-output/test-artifacts/fr202-m1/fr202_timer/generated/Timer.lean
+lean-check: [fr202_timer] model matches generator output (Timer.lean)
+lean-check: [fr202_timer] lake build
+ℹ [5/6] Replayed Axioms
+info: Axioms.lean:7:0: 'Fr202Timer.reset_is_zero_state' depends on axioms: [propext, Quot.sound]
+info: Axioms.lean:8:0: 'Fr202Timer.reset_cancels_match_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:9:0: 'Fr202Timer.reset_clears_rsp_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:10:0: 'Fr202Timer.reset_stops_timer' depends on axioms: [propext, Quot.sound]
+Build completed successfully (6 jobs).
+lean-check: [fr202_timer] #print axioms
+'Fr202Timer.reset_is_zero_state' depends on axioms: [propext, Quot.sound]
+'Fr202Timer.reset_cancels_match_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202Timer.reset_clears_rsp_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202Timer.reset_stops_timer' depends on axioms: [propext, Quot.sound]
+lean-check: [fr202_timer] OK model=Timer.lean theorems=4
+lean-check: OK fixtures=4 theorems=18 evidence=/workspace/bitloom-v5gjniqa/_agile-output/test-artifacts/fr202-m1

@@ -1,0 +1,5 @@
+'Fr202SyncFifo.reset_clears_registers' depends on axioms: [propext]
+'Fr202SyncFifo.reset_reports_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202SyncFifo.empty_iff_occupancy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202SyncFifo.full_iff_occupancy_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202SyncFifo.idle_keeps_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]

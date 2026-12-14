@@ -1,0 +1,5 @@
+'Fr202Crc8Lut.reset_clears_q' depends on axioms: [propext]
+'Fr202Crc8Lut.reset_keeps_table' depends on axioms: [propext]
+'Fr202Crc8Lut.lut_zero_address' depends on axioms: [propext]
+'Fr202Crc8Lut.lut_one_address' depends on axioms: [propext]
+'Fr202Crc8Lut.read_latency_one' depends on axioms: [propext]

@@ -1,0 +1,7 @@
+ℹ [5/6] Replayed Axioms
+info: Axioms.lean:7:0: 'Fr202SyncFifo.reset_clears_registers' depends on axioms: [propext]
+info: Axioms.lean:8:0: 'Fr202SyncFifo.reset_reports_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:9:0: 'Fr202SyncFifo.empty_iff_occupancy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:10:0: 'Fr202SyncFifo.full_iff_occupancy_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:11:0: 'Fr202SyncFifo.idle_keeps_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6 jobs).

@@ -1,0 +1,7 @@
+bash scripts/lean-check.sh
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+lean-check: FR202 M1 Lean 4 model + kernel-checked proof gate
+lean-check: fixtures=/workspace/bitloom-v5gjniqa/crates/bitloom-lean/fixtures
+lean-check: evidence dir=/workspace/bitloom-v5gjniqa/_agile-output/test-artifacts/fr202-m1/no-toolchain
+error: lake not found on PATH; install the pinned Lean toolchain (see docs/fr202-lean4-model-proof.md); refusing silent success
+error: recipe `lean-check` failed on line 45 with exit code 1
