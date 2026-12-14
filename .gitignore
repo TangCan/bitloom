@@ -17,3 +17,8 @@ crates/rhdl-formal/fixtures/fr119/fr119_fail/
 # FR202 M0: Lean build cache (lake/elan output) for the checked-in fixture.
 /crates/bitloom-lean/fixtures/*/.lake/
 /crates/bitloom-lean/fixtures/*/lake-manifest.json
+
+# FR202 M4: standalone width-experiment Lake package (research evidence).
+/_agile-output/test-artifacts/fr202-m4/experiment/.lake/
+/_agile-output/test-artifacts/fr202-m4/experiment/lake-manifest.json
+

@@ -1,0 +1,7 @@
+name = "fr202_m4_width"
+version = "0.1.0"
+defaultTargets = ["WidthAxioms"]
+
+[[lean_lib]]
+name = "WidthAxioms"
+globs = ["Width", "WidthAxioms"]
