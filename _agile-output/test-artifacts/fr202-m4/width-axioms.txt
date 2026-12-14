@@ -1,0 +1,9 @@
+'BitloomWidthExperiment.step_def' does not depend on any axioms
+'BitloomWidthExperiment.iter_zero' does not depend on any axioms
+'BitloomWidthExperiment.iter_succ' does not depend on any axioms
+'BitloomWidthExperiment.iter_add' depends on axioms: [propext]
+'BitloomWidthExperiment.iter_eq_add' depends on axioms: [propext]
+'BitloomWidthExperiment.step_allOnes' depends on axioms: [propext, Quot.sound]
+'BitloomWidthExperiment.iter_period' depends on axioms: [propext]
+'BitloomWidthExperiment.iter_256_bitvec8' does not depend on any axioms
+'BitloomWidthExperiment.iter_16_bitvec4' does not depend on any axioms
