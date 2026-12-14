@@ -1,0 +1,21 @@
+recheck: 14 file hashes OK
+info: fr202_counter: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/8] Built LeanCounter (1.4s)
+✔ [3/8] Built CounterSpec (1.4s)
+✔ [4/8] Built Proofs (1.8s)
+ℹ [5/8] Built Axioms (1.6s)
+info: Axioms.lean:10:0: 'Fr202Counter.reset_clears' depends on axioms: [propext]
+info: Axioms.lean:11:0: 'Fr202Counter.step_increments' depends on axioms: [propext]
+info: Axioms.lean:12:0: 'Fr202Counter.ovf_predicts_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:13:0: 'Fr202Counter.run_matches_spec' depends on axioms: [propext]
+✔ [6/8] Built Induction (1.8s)
+ℹ [7/8] Built InductionAxioms (1.5s)
+info: InductionAxioms.lean:7:0: 'Fr202Counter.specCount_add_256' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:8:0: 'Fr202Counter.run_periodic' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:9:0: 'Fr202Counter.run_254' depends on axioms: [propext]
+info: InductionAxioms.lean:10:0: 'Fr202Counter.ovf_at_every_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: InductionAxioms.lean:11:0: 'Fr202Counter.ovf_not_at_cycle_multiple' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:12:0: 'Fr202Counter.wrap_predicts_zero' depends on axioms: [propext, Quot.sound]
+Build completed successfully (8 jobs).
+recheck: OK fr202-counter-proof-pack

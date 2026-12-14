@@ -1,0 +1,16 @@
+# pack: fr202-sync-fifo-proof-pack
+# fixture: fr202_sync_fifo
+# toolchain: leanprover/lean4:v4.35.0
+# generated-by: scripts/lean-pack.sh (do not edit)
+## module Axioms.lean
+'Fr202SyncFifo.reset_clears_registers' depends on axioms: [propext]
+'Fr202SyncFifo.reset_reports_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202SyncFifo.empty_iff_occupancy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202SyncFifo.full_iff_occupancy_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202SyncFifo.idle_keeps_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+## module InductionAxioms.lean
+'Fr202SyncFifo.fifoInv_reset' depends on axioms: [propext, Quot.sound]
+'Fr202SyncFifo.fifoInv_step' depends on axioms: [propext, Quot.sound]
+'Fr202SyncFifo.fifoInv_all' depends on axioms: [propext, Quot.sound]
+'Fr202SyncFifo.occupancy_bounded' depends on axioms: [propext, Quot.sound]
+'Fr202SyncFifo.pointers_track_occupancy' depends on axioms: [propext, Quot.sound]

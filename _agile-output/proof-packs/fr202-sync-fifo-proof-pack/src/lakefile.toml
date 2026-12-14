@@ -1,0 +1,7 @@
+name = "fr202_sync_fifo"
+version = "0.1.0"
+defaultTargets = ["Axioms"]
+
+[[lean_lib]]
+name = "Axioms"
+globs = ["Axioms", "Proofs", "FifoSpec", "SyncFifo", "Induction", "InductionAxioms"]

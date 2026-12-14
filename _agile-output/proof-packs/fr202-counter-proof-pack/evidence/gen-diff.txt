@@ -1,0 +1,1 @@
+lean-pack: [fr202_counter] gen-diff skipped (BITLOOM_PACK_REGEN not set); lean-check owns determinism

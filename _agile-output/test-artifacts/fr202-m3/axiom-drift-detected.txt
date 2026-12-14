@@ -1,0 +1,29 @@
+lean-pack: FR202 M3 proof-carrying IP packs (mode=check)
+lean-pack: fixtures=/workspace/bitloom-v5gjniqa/crates/bitloom-lean/fixtures
+lean-pack: packs=/tmp/bl-drift.dpGtRV
+lean-pack: 2 pack(s): fr202_counter fr202_sync_fifo 
+lean-pack: [fr202_counter] lake build
+ℹ [5/8] Replayed Axioms
+info: Axioms.lean:10:0: 'Fr202Counter.reset_clears' depends on axioms: [propext]
+info: Axioms.lean:11:0: 'Fr202Counter.step_increments' depends on axioms: [propext]
+info: Axioms.lean:12:0: 'Fr202Counter.ovf_predicts_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:13:0: 'Fr202Counter.run_matches_spec' depends on axioms: [propext]
+ℹ [7/8] Replayed InductionAxioms
+info: InductionAxioms.lean:7:0: 'Fr202Counter.specCount_add_256' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:8:0: 'Fr202Counter.run_periodic' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:9:0: 'Fr202Counter.run_254' depends on axioms: [propext]
+info: InductionAxioms.lean:10:0: 'Fr202Counter.ovf_at_every_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: InductionAxioms.lean:11:0: 'Fr202Counter.ovf_not_at_cycle_multiple' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:12:0: 'Fr202Counter.wrap_predicts_zero' depends on axioms: [propext, Quot.sound]
+Build completed successfully (8 jobs).
+--- /tmp/bl-drift.dpGtRV/fr202-counter-proof-pack/axioms.txt	2026-12-14 16:31:07.459017203 +0800
++++ /tmp/bitloom-pack-check.UiYYuM/fr202_counter/axioms.rebuilt.txt	2026-12-14 16:31:11.202987502 +0800
+@@ -10,6 +10,7 @@
+ ## module InductionAxioms.lean
+ 'Fr202Counter.specCount_add_256' depends on axioms: [propext, Quot.sound]
+ 'Fr202Counter.run_periodic' depends on axioms: [propext, Quot.sound]
++'Fr202Counter.run_254' depends on axioms: [propext]
+ 'Fr202Counter.ovf_at_every_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ 'Fr202Counter.ovf_not_at_cycle_multiple' depends on axioms: [propext, Quot.sound]
+ 'Fr202Counter.wrap_predicts_zero' depends on axioms: [propext, Quot.sound]
+error: fr202_counter: axiom capture drifted from a fresh `#print axioms`; rerun `just lean-pack`

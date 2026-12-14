@@ -1,0 +1,21 @@
+recheck: 14 file hashes OK
+info: fr202_sync_fifo: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/8] Built SyncFifo (1.1s)
+✔ [3/8] Built FifoSpec (944ms)
+✔ [4/8] Built Proofs (1.5s)
+ℹ [5/8] Built Axioms (1.7s)
+info: Axioms.lean:7:0: 'Fr202SyncFifo.reset_clears_registers' depends on axioms: [propext]
+info: Axioms.lean:8:0: 'Fr202SyncFifo.reset_reports_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:9:0: 'Fr202SyncFifo.empty_iff_occupancy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:10:0: 'Fr202SyncFifo.full_iff_occupancy_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:11:0: 'Fr202SyncFifo.idle_keeps_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6/8] Built Induction (2.3s)
+ℹ [7/8] Built InductionAxioms (1.7s)
+info: InductionAxioms.lean:10:0: 'Fr202SyncFifo.fifoInv_reset' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:11:0: 'Fr202SyncFifo.fifoInv_step' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:12:0: 'Fr202SyncFifo.fifoInv_all' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:13:0: 'Fr202SyncFifo.occupancy_bounded' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:14:0: 'Fr202SyncFifo.pointers_track_occupancy' depends on axioms: [propext, Quot.sound]
+Build completed successfully (8 jobs).
+recheck: OK fr202-sync-fifo-proof-pack

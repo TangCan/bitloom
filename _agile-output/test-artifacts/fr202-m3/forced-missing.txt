@@ -1,0 +1,4 @@
+lean-pack: FR202 M3 proof-carrying IP packs (mode=check)
+lean-pack: fixtures=/workspace/bitloom-v5gjniqa/crates/bitloom-lean/fixtures
+lean-pack: packs=/workspace/bitloom-v5gjniqa/_agile-output/proof-packs
+error: Lean toolchain unavailable (BITLOOM_LEAN_FORCE_MISSING=1); refusing silent success

@@ -1,0 +1,97 @@
+{
+  "axiom_allowlist": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice",
+    "Lean.ofReduceBool",
+    "Lean.trustCompiler",
+    "Lean.trustLevel"
+  ],
+  "axiom_modules": "Axioms.lean InductionAxioms.lean",
+  "axioms_capture": "axioms.txt",
+  "card": "docs/ip/fr202-counter-proof-pack.md",
+  "files": {
+    "CLAIMS.md": {
+      "sha256": "54d9260eb744c781435d62ee918f71f973406235d2c7babadf2f8f2393bb5a2b",
+      "source": "(generated)"
+    },
+    "axioms.txt": {
+      "sha256": "890c923b6b66cb06e02c67487097734093cb22cfa6e62b968b4a64d050b626f4",
+      "source": "(generated)"
+    },
+    "recheck.sh": {
+      "sha256": "9e6a4ea22932e94205a68b71db0993be36889656e1af1b848b5db7f343f3b01e",
+      "source": "(generated)"
+    },
+    "src/Axioms.lean": {
+      "sha256": "4b7424be72cc33c94d7f22c05369faa268a1bf318eef0aa3021b2df2e0387050",
+      "source": "crates/bitloom-lean/fixtures/fr202_counter/Axioms.lean"
+    },
+    "src/CounterSpec.lean": {
+      "sha256": "d7e4a4324c5326f800033f6d0762c5279f2ec4d08694a4d958f95e78a0293431",
+      "source": "crates/bitloom-lean/fixtures/fr202_counter/CounterSpec.lean"
+    },
+    "src/Induction.lean": {
+      "sha256": "7d44c1d25b05675f75d3c13b9a16a8835badc89ee006e3aa69b5b211cc56bd35",
+      "source": "crates/bitloom-lean/fixtures/fr202_counter/Induction.lean"
+    },
+    "src/InductionAxioms.lean": {
+      "sha256": "98e47c724792697f4e3172ca02084e69d4f76543f082dfa870e8e37f9ed51f9b",
+      "source": "crates/bitloom-lean/fixtures/fr202_counter/InductionAxioms.lean"
+    },
+    "src/LeanCounter.lean": {
+      "sha256": "08d2f73114729208906378f4cb0d5eeddaa5a9830b9c11e29eec397edb2dddbf",
+      "source": "crates/bitloom-lean/fixtures/fr202_counter/LeanCounter.lean"
+    },
+    "src/Proofs.lean": {
+      "sha256": "c4db0191cf9e8530967c19b74fbcc183900356f54ab2f05609c2f27187802e4f",
+      "source": "crates/bitloom-lean/fixtures/fr202_counter/Proofs.lean"
+    },
+    "src/fixture.env": {
+      "sha256": "809f3c5422947a913ebcf6db48eada88e3bc40450f0a75071278882969345dd6",
+      "source": "crates/bitloom-lean/fixtures/fr202_counter/fixture.env"
+    },
+    "src/induction.env": {
+      "sha256": "4d244fd7a31533143f358ec2d45eba1d510a75e680fefba46f0d07bbce88283b",
+      "source": "crates/bitloom-lean/fixtures/fr202_counter/induction.env"
+    },
+    "src/lakefile.toml": {
+      "sha256": "0f002ee9928613c20f23815e998abda6cf6bce3f1e7b464180730059863420be",
+      "source": "crates/bitloom-lean/fixtures/fr202_counter/lakefile.toml"
+    },
+    "src/lean-toolchain": {
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "source": "crates/bitloom-lean/fixtures/fr202_counter/lean-toolchain"
+    },
+    "src/pack.env": {
+      "sha256": "3900b24561283303313713fa1e9d03d424f6df741aa6e727c9b7668e63d98bca",
+      "source": "crates/bitloom-lean/fixtures/fr202_counter/pack.env"
+    }
+  },
+  "fixture": "fr202_counter",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "model": "LeanCounter.lean",
+  "pack": "fr202-counter-proof-pack",
+  "package": "lean_counter",
+  "proofs": "Proofs.lean Induction.lean",
+  "spec": "CounterSpec.lean",
+  "summary": "The generated 8-bit counter model satisfies its hand-written closed-form specification after any number of enabled cycles, reports its wrap flag exactly at wrap boundaries, and never depends on an axiom outside the kernel allowlist.",
+  "theorem_prefix": "Fr202Counter",
+  "theorems": {
+    "m1": [
+      "reset_clears",
+      "step_increments",
+      "ovf_predicts_wrap",
+      "run_matches_spec"
+    ],
+    "m2": [
+      "specCount_add_256",
+      "run_periodic",
+      "run_254",
+      "ovf_at_every_wrap",
+      "ovf_not_at_cycle_multiple",
+      "wrap_predicts_zero"
+    ]
+  },
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

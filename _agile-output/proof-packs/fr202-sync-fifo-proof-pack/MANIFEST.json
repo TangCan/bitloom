@@ -1,0 +1,97 @@
+{
+  "axiom_allowlist": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice",
+    "Lean.ofReduceBool",
+    "Lean.trustCompiler",
+    "Lean.trustLevel"
+  ],
+  "axiom_modules": "Axioms.lean InductionAxioms.lean",
+  "axioms_capture": "axioms.txt",
+  "card": "docs/ip/fr202-sync-fifo-proof-pack.md",
+  "files": {
+    "CLAIMS.md": {
+      "sha256": "b901fb05a8334c8c30f098d0c12833ea5bdc8b747616c37bad882427a8c3c58d",
+      "source": "(generated)"
+    },
+    "axioms.txt": {
+      "sha256": "3aad900c29a5510c9f12ca0679ede68a2eaad931fe163f17a7492b7335568229",
+      "source": "(generated)"
+    },
+    "recheck.sh": {
+      "sha256": "f19246a3a02054d216739bd2a509024bff2cc913b18e71281ee2c847d323cacb",
+      "source": "(generated)"
+    },
+    "src/Axioms.lean": {
+      "sha256": "3c47be66acc36aad30a48ef722d63c51ca6487fc8cdf6f3702c44bdf36c52c44",
+      "source": "crates/bitloom-lean/fixtures/fr202_sync_fifo/Axioms.lean"
+    },
+    "src/FifoSpec.lean": {
+      "sha256": "87e19f449d842ab30f922b6dc9e3a6b0edeabd8c2c1d6ec630f8d61c019c6744",
+      "source": "crates/bitloom-lean/fixtures/fr202_sync_fifo/FifoSpec.lean"
+    },
+    "src/Induction.lean": {
+      "sha256": "b36a5513a6391d06b7669ff693933e6d34ad7b5f53ead07259954394a4f21556",
+      "source": "crates/bitloom-lean/fixtures/fr202_sync_fifo/Induction.lean"
+    },
+    "src/InductionAxioms.lean": {
+      "sha256": "a5a00a291bf5d94d2379594985afd2ea53ef5364a5595038e683ff8458c5e886",
+      "source": "crates/bitloom-lean/fixtures/fr202_sync_fifo/InductionAxioms.lean"
+    },
+    "src/Proofs.lean": {
+      "sha256": "d300fd5c2038bfa27c0276e73beaf45e8a5ac68df555cb9fe011c442c94a5d2d",
+      "source": "crates/bitloom-lean/fixtures/fr202_sync_fifo/Proofs.lean"
+    },
+    "src/SyncFifo.lean": {
+      "sha256": "e6f5c6c6813053010ebec1678e9cd8fdd79bfed82be48cc90c33da08359bf42a",
+      "source": "crates/bitloom-lean/fixtures/fr202_sync_fifo/SyncFifo.lean"
+    },
+    "src/fixture.env": {
+      "sha256": "4721fcf68a811aa27ed38b1da23d9692411b6a75ea0d9cd95258882644681216",
+      "source": "crates/bitloom-lean/fixtures/fr202_sync_fifo/fixture.env"
+    },
+    "src/induction.env": {
+      "sha256": "bdae43b134de39aadc3c663e0ad5617aa85374c98e38c1a7e520ce025572ab39",
+      "source": "crates/bitloom-lean/fixtures/fr202_sync_fifo/induction.env"
+    },
+    "src/lakefile.toml": {
+      "sha256": "13146efcb0708b3532e2d013c769ba3773bdd53470605c6f96e40851f15d680c",
+      "source": "crates/bitloom-lean/fixtures/fr202_sync_fifo/lakefile.toml"
+    },
+    "src/lean-toolchain": {
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "source": "crates/bitloom-lean/fixtures/fr202_sync_fifo/lean-toolchain"
+    },
+    "src/pack.env": {
+      "sha256": "749ecae3c4d81b723cd9b7fe44e84e591bb4edd1da3e61c783400887e0545c96",
+      "source": "crates/bitloom-lean/fixtures/fr202_sync_fifo/pack.env"
+    }
+  },
+  "fixture": "fr202_sync_fifo",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "model": "SyncFifo.lean",
+  "pack": "fr202-sync-fifo-proof-pack",
+  "package": "lean_sync_fifo",
+  "proofs": "Proofs.lean Induction.lean",
+  "spec": "FifoSpec.lean",
+  "summary": "The generated SyncFifo model never reports empty/full inconsistently, keeps occupancy within capacity for any input sequence, and keeps the ring pointers consistent with occupancy; the data path itself is not covered.",
+  "theorem_prefix": "Fr202SyncFifo",
+  "theorems": {
+    "m1": [
+      "reset_clears_registers",
+      "reset_reports_empty",
+      "empty_iff_occupancy_zero",
+      "full_iff_occupancy_capacity",
+      "idle_keeps_occupancy"
+    ],
+    "m2": [
+      "fifoInv_reset",
+      "fifoInv_step",
+      "fifoInv_all",
+      "occupancy_bounded",
+      "pointers_track_occupancy"
+    ]
+  },
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

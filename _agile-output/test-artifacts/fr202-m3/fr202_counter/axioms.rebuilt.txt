@@ -1,0 +1,16 @@
+# pack: fr202-counter-proof-pack
+# fixture: fr202_counter
+# toolchain: leanprover/lean4:v4.35.0
+# generated-by: scripts/lean-pack.sh (do not edit)
+## module Axioms.lean
+'Fr202Counter.reset_clears' depends on axioms: [propext]
+'Fr202Counter.step_increments' depends on axioms: [propext]
+'Fr202Counter.ovf_predicts_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202Counter.run_matches_spec' depends on axioms: [propext]
+## module InductionAxioms.lean
+'Fr202Counter.specCount_add_256' depends on axioms: [propext, Quot.sound]
+'Fr202Counter.run_periodic' depends on axioms: [propext, Quot.sound]
+'Fr202Counter.run_254' depends on axioms: [propext]
+'Fr202Counter.ovf_at_every_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fr202Counter.ovf_not_at_cycle_multiple' depends on axioms: [propext, Quot.sound]
+'Fr202Counter.wrap_predicts_zero' depends on axioms: [propext, Quot.sound]

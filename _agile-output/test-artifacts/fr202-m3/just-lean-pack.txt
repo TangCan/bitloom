@@ -1,0 +1,36 @@
+bash scripts/lean-pack.sh
+lean-pack: FR202 M3 proof-carrying IP packs (mode=build)
+lean-pack: fixtures=/workspace/bitloom-v5gjniqa/crates/bitloom-lean/fixtures
+lean-pack: packs=/workspace/bitloom-v5gjniqa/_agile-output/proof-packs
+lean-pack: 2 pack(s): fr202_counter fr202_sync_fifo 
+lean-pack: [fr202_counter] lake build
+ℹ [5/8] Replayed Axioms
+info: Axioms.lean:10:0: 'Fr202Counter.reset_clears' depends on axioms: [propext]
+info: Axioms.lean:11:0: 'Fr202Counter.step_increments' depends on axioms: [propext]
+info: Axioms.lean:12:0: 'Fr202Counter.ovf_predicts_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:13:0: 'Fr202Counter.run_matches_spec' depends on axioms: [propext]
+ℹ [7/8] Replayed InductionAxioms
+info: InductionAxioms.lean:7:0: 'Fr202Counter.specCount_add_256' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:8:0: 'Fr202Counter.run_periodic' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:9:0: 'Fr202Counter.run_254' depends on axioms: [propext]
+info: InductionAxioms.lean:10:0: 'Fr202Counter.ovf_at_every_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: InductionAxioms.lean:11:0: 'Fr202Counter.ovf_not_at_cycle_multiple' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:12:0: 'Fr202Counter.wrap_predicts_zero' depends on axioms: [propext, Quot.sound]
+Build completed successfully (8 jobs).
+lean-pack: [fr202_counter] built pack=fr202-counter-proof-pack m1=4 m2=6 -> /workspace/bitloom-v5gjniqa/_agile-output/proof-packs/fr202-counter-proof-pack
+lean-pack: [fr202_sync_fifo] lake build
+ℹ [5/8] Replayed Axioms
+info: Axioms.lean:7:0: 'Fr202SyncFifo.reset_clears_registers' depends on axioms: [propext]
+info: Axioms.lean:8:0: 'Fr202SyncFifo.reset_reports_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:9:0: 'Fr202SyncFifo.empty_iff_occupancy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:10:0: 'Fr202SyncFifo.full_iff_occupancy_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:11:0: 'Fr202SyncFifo.idle_keeps_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7/8] Replayed InductionAxioms
+info: InductionAxioms.lean:10:0: 'Fr202SyncFifo.fifoInv_reset' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:11:0: 'Fr202SyncFifo.fifoInv_step' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:12:0: 'Fr202SyncFifo.fifoInv_all' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:13:0: 'Fr202SyncFifo.occupancy_bounded' depends on axioms: [propext, Quot.sound]
+info: InductionAxioms.lean:14:0: 'Fr202SyncFifo.pointers_track_occupancy' depends on axioms: [propext, Quot.sound]
+Build completed successfully (8 jobs).
+lean-pack: [fr202_sync_fifo] built pack=fr202-sync-fifo-proof-pack m1=5 m2=5 -> /workspace/bitloom-v5gjniqa/_agile-output/proof-packs/fr202-sync-fifo-proof-pack
+lean-pack: OK packs=2 (built)
